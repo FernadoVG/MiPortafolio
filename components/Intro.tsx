@@ -41,7 +41,7 @@ export default function Intro() {
               I connect
               <span className="text-[var(--accent)]"> AI, automation, </span>
               and
-              <span className="text-[var(--olive)]"> product leadership</span>
+              <span className="text-[var(--olive)]"> product leadership </span>
               into work that creates real momentum.
             </h1>
 

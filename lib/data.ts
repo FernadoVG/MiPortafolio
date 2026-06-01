@@ -1,9 +1,9 @@
 import React from "react";
 import { CgWorkAlt } from "react-icons/cg";
 import { LuGraduationCap } from "react-icons/lu";
-import corpcommentImg from "@/public/corpcomment.png";
-import rmtdevImg from "@/public/rmtdev.png";
-import wordanalyticsImg from "@/public/wordanalytics.png";
+import acredipucp from "@/public/acredipucp.png";
+import ucarpool from "@/public/ucarpool.jpeg";
+import qarta from "@/public/qarta.png";
 
 export const links = [
   {
@@ -75,7 +75,7 @@ export const projectsData = [
       "Balanced institutional complexity with a practical interface that helped different faculties move through accreditation tasks with less friction.",
     role: "Frontend developer",
     stack: ["React", "Node.js", "MySQL", "Bootstrap", "AWS"],
-    imageUrl: corpcommentImg,
+    imageUrl: acredipucp,
   },
   {
     title: "Ucarpool",
@@ -86,7 +86,7 @@ export const projectsData = [
       "The project earned recognition in PCI 2024 and CAP 2024 at PUCP, and also reached the top 100 in Jump Chile, validating both the concept and the execution behind it.",
     role: "Founder, PM, and technical lead",
     stack: ["React Native", "Node.js", "Google APIs", "Product Strategy"],
-    imageUrl: rmtdevImg,
+    imageUrl: ucarpool,
   },
   {
     title: "Qarta",
@@ -97,7 +97,7 @@ export const projectsData = [
       "Framed the product around engagement loops, lightweight communication, and repeat-purchase incentives instead of a traditional catalog-only experience.",
     role: "Product-minded full-stack builder",
     stack: ["React", "Next.js", "SQL", "Tailwind", "Framer Motion"],
-    imageUrl: wordanalyticsImg,
+    imageUrl: qarta,
   },
 ] as const;
 
