@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import PortfolioChatbot from "@/components/PortfolioChatbot";
 import type { Metadata } from "next";
 import { Manrope, Syne } from "next/font/google";
 import "./globals.css";
@@ -44,6 +45,7 @@ export default function RootLayout({
               <Footer />
               <Toaster position="top-right" />
               <ThemeSwitch />
+              <PortfolioChatbot />
             </div>
           </ActiveSectionContextProvider>
         </ThemeContextProvider>

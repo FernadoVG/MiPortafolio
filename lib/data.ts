@@ -15,8 +15,16 @@ export const links = [
     hash: "#about",
   },
   {
+    name: "Blog",
+    hash: "#blog",
+  },
+  {
     name: "Projects",
     hash: "#projects",
+  },
+  {
+    name: "Certificates",
+    hash: "#certificates",
   },
   {
     name: "Skills",
@@ -65,6 +73,53 @@ export const profilePillars = [
   },
 ] as const;
 
+export const blogPostsData = [
+  {
+    title: "What makes AI adoption actually move inside a company",
+    eyebrow: "Field note",
+    date: "June 2026",
+    format: "Commentary",
+    description:
+      "A short reflection on why AI initiatives usually fail when they stay at the demo layer and never connect to a real operational pain point.",
+    content:
+      "Most teams do not struggle because they lack access to models. They struggle because they have not yet translated the model into a workflow, a role, a decision, or a recurring pain that people truly want removed. When I think about AI adoption, I keep coming back to one idea: usefulness has to be concrete. If the tool saves time, reduces confusion, or makes one part of the job easier to execute, the conversation changes from curiosity to momentum.",
+    imageUrl: null,
+  },
+  {
+    title: "Building products with a founder mindset, even before the startup exists",
+    eyebrow: "Idea",
+    date: "May 2026",
+    format: "Image + note",
+    description:
+      "How I think about product direction, validation, and storytelling before a project is mature enough to be called a company.",
+    content:
+      "Some of the most important product decisions happen long before the product looks polished. The early stage is where you define the pain, the narrative, the user behavior you expect, and the reason someone should care. I like working in that stage because it forces clarity. It is less about features and more about whether the idea earns attention, trust, and repeated use.",
+    imageUrl: ucarpool,
+  },
+  {
+    title: "Notes I keep coming back to when designing technical demos",
+    eyebrow: "Working principles",
+    date: "April 2026",
+    format: "Text post",
+    description:
+      "A compact set of principles for making technical demos feel credible, understandable, and relevant to real stakeholders.",
+    content:
+      "A good demo should do more than prove that a feature works. It should make the audience understand why the feature matters. I usually optimize for three things: context, clarity, and consequence. Context explains the problem. Clarity removes unnecessary noise. Consequence shows what changes for the user or the business once the solution exists.",
+    imageUrl: null,
+  },
+  {
+    title: "Interfaces should reduce friction before they try to impress",
+    eyebrow: "Design thought",
+    date: "March 2026",
+    format: "Image + note",
+    description:
+      "A reminder I use when working on interfaces that serve process-heavy or operational tasks.",
+    content:
+      "Visual polish helps, but trust is built through comprehension. When a user faces a workflow with multiple dependencies, deadlines, or approvals, the best interface is the one that makes the next step obvious. I care a lot about that kind of design because many useful products are not glamorous, they are simply the tools people rely on to move work forward without second-guessing themselves.",
+    imageUrl: qarta,
+  },
+] as const;
+
 export const projectsData = [
   {
     title: "AcrediPUCP",
@@ -73,8 +128,22 @@ export const projectsData = [
       "Frontend delivery for a university accreditation platform used to coordinate evidence, process visibility, and faculty workflows across PUCP.",
     impact:
       "Balanced institutional complexity with a practical interface that helped different faculties move through accreditation tasks with less friction.",
+    spotlight:
+      "Turned a process-heavy academic workflow into a clearer digital experience for faculty and administrative teams.",
     role: "Frontend developer",
     stack: ["React", "Node.js", "MySQL", "Bootstrap", "AWS"],
+    overview:
+      "AcrediPUCP was built to support accreditation efforts that involved a lot of documentation, coordination, and status tracking across university stakeholders. My focus was on creating a frontend experience that made dense institutional processes feel more understandable and operationally manageable.",
+    contributions: [
+      "Designed and implemented interface flows that made evidence submission, review, and tracking easier to follow across different user profiles.",
+      "Worked with the existing platform structure to reduce friction in how faculties navigated tasks, deadlines, and required materials.",
+      "Focused on clarity, consistency, and usability so the product could support process execution rather than add another layer of confusion.",
+    ],
+    outcomes: [
+      "Improved visibility into accreditation workstreams that were previously difficult to follow.",
+      "Helped translate institutional complexity into a more practical and approachable digital workflow.",
+      "Created a stronger user experience foundation for a platform with many stakeholders and dependencies.",
+    ],
     imageUrl: acredipucp,
   },
   {
@@ -84,8 +153,22 @@ export const projectsData = [
       "Leading a university-focused carpooling startup, shaping the product vision, technical direction, partnerships, and team coordination around a real mobility pain point.",
     impact:
       "The project earned recognition in PCI 2024 and CAP 2024 at PUCP, and also reached the top 100 in Jump Chile, validating both the concept and the execution behind it.",
+    spotlight:
+      "Built around a real campus mobility problem, with product strategy, startup execution, and technical direction all moving together.",
     role: "Founder, PM, and technical lead",
     stack: ["React Native", "Node.js", "Google APIs", "Product Strategy"],
+    overview:
+      "Ucarpool started from a simple but high-friction problem: students with similar routes still moved independently, losing time, money, and convenience. I led the initiative from the product side and the technical side, shaping the concept, narrative, prototype direction, and the startup momentum around it.",
+    contributions: [
+      "Defined the product vision, user value proposition, and the roadmap for validating the idea inside the university context.",
+      "Coordinated technical decisions, team execution, and external storytelling for programs, recognitions, and startup opportunities.",
+      "Connected the solution to practical mobility behavior instead of treating it as just another app idea without adoption logic.",
+    ],
+    outcomes: [
+      "Recognized in PCI 2024 and CAP 2024 at PUCP.",
+      "Reached the top 100 in Jump Chile, helping validate the concept beyond a local classroom setting.",
+      "Strengthened my experience combining founder mindset, product thinking, and technical leadership in one initiative.",
+    ],
     imageUrl: ucarpool,
   },
   {
@@ -95,9 +178,50 @@ export const projectsData = [
       "Designed and developed a digital commerce concept that connects people with local businesses through chat, rewards, and discovery.",
     impact:
       "Framed the product around engagement loops, lightweight communication, and repeat-purchase incentives instead of a traditional catalog-only experience.",
+    spotlight:
+      "A commerce concept centered on conversation, loyalty, and discovery instead of static browsing alone.",
     role: "Product-minded full-stack builder",
     stack: ["React", "Next.js", "SQL", "Tailwind", "Framer Motion"],
+    overview:
+      "Qarta explored how local commerce could feel more dynamic and relationship-driven. Instead of building a generic catalog experience, the product concept focused on helping people discover nearby businesses through chat, rewards, and repeat-engagement mechanics.",
+    contributions: [
+      "Designed the overall product concept with an emphasis on user engagement loops and lightweight merchant-customer interaction.",
+      "Developed the web experience and shaped the interface around a more conversational commerce flow.",
+      "Used product framing to differentiate the solution from a standard listing marketplace or coupon-only approach.",
+    ],
+    outcomes: [
+      "Created a stronger identity for the concept through clearer positioning and interaction design.",
+      "Explored retention-oriented mechanics that could support repeat usage and merchant value.",
+      "Served as a practical exercise in combining product strategy, frontend execution, and business-model thinking.",
+    ],
     imageUrl: qarta,
+  },
+] as const;
+
+export const certificatesData = [
+  {
+    title: "IBM AI & Automation Foundations",
+    issuer: "Example placeholder document",
+    date: "2025",
+    description:
+      "Sample slot for a technical certificate related to AI, automation, or enterprise tooling. You can later replace this PDF with the final official file while keeping the same layout and metadata structure.",
+    fileUrl: "/certificates/ibm-ai-automation-foundations.pdf",
+  },
+  {
+    title: "Product Innovation Recognition",
+    issuer: "Example placeholder document",
+    date: "2024",
+    description:
+      "Useful for awards, innovation programs, hackathons, or acceleration recognitions where you want a quick preview and a short explanation of why the achievement matters.",
+    fileUrl: "/certificates/product-innovation-recognition.pdf",
+  },
+  {
+    title: "Advanced Web Development Course",
+    issuer: "Example placeholder document",
+    date: "2023",
+    description:
+      "Designed for course certificates, workshops, or constancias. The card keeps the PDF visible without opening it first and lets visitors download the document directly when they click.",
+    fileUrl: "/certificates/advanced-web-development-course.pdf",
   },
 ] as const;
 

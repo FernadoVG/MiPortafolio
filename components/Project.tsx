@@ -3,10 +3,12 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { FiArrowUpRight } from "react-icons/fi";
 import { projectsData } from "@/lib/data";
 
 type ProjectProps = (typeof projectsData)[number] & {
   index: number;
+  onOpen: () => void;
 };
 
 export default function Project({
@@ -18,6 +20,7 @@ export default function Project({
   stack,
   imageUrl,
   index,
+  onOpen,
 }: ProjectProps) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -35,57 +38,70 @@ export default function Project({
       style={{ y, opacity }}
       className="surface-card overflow-hidden rounded-[2rem]"
     >
-      <div
-        className={`grid gap-0 lg:grid-cols-2 ${
-          isEven ? "lg:[&>*:first-child]:order-2" : ""
-        }`}
+      <button
+        type="button"
+        onClick={onOpen}
+        className="block w-full text-left hover:bg-[rgba(255,255,255,0.08)]"
       >
-        <div className="relative min-h-[18rem] overflow-hidden bg-[linear-gradient(180deg,rgba(47,79,69,0.18),rgba(217,93,57,0.08))]">
-          <Image
-            src={imageUrl}
-            alt={`${title} project preview`}
-            fill
-            className="object-cover transition duration-500 hover:scale-[1.03]"
-          />
-        </div>
+        <div
+          className={`grid gap-0 lg:grid-cols-2 ${
+            isEven ? "lg:[&>*:first-child]:order-2" : ""
+          }`}
+        >
+          <div className="relative min-h-[18rem] overflow-hidden bg-[linear-gradient(180deg,rgba(47,79,69,0.18),rgba(217,93,57,0.08))]">
+            <Image
+              src={imageUrl}
+              alt={`${title} project preview`}
+              fill
+              className="object-cover transition duration-500 hover:scale-[1.03]"
+            />
+          </div>
 
-        <div className="flex flex-col gap-6 p-6 sm:p-8 lg:p-10">
-          <div className="space-y-4">
-            <p className="section-kicker">{eyebrow}</p>
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <h3 className="editorial-title text-3xl font-bold tracking-[-0.05em] sm:text-4xl">
-                {title}
-              </h3>
-              <span className="rounded-full border border-[var(--line)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-                {role}
+          <div className="flex flex-col gap-6 p-6 sm:p-8 lg:p-10">
+            <div className="space-y-4">
+              <p className="section-kicker">{eyebrow}</p>
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <h3 className="editorial-title text-3xl font-bold tracking-[-0.05em] sm:text-4xl">
+                  {title}
+                </h3>
+                <span className="rounded-full border border-[var(--line)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                  {role}
+                </span>
+              </div>
+              <p className="text-base leading-7 text-[var(--muted)] sm:text-lg">
+                {description}
+              </p>
+            </div>
+
+            <div className="rounded-[1.5rem] border border-[var(--line)] bg-[rgba(255,255,255,0.34)] p-5 dark:bg-[rgba(255,255,255,0.03)]">
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--foreground)]">
+                Product angle
+              </p>
+              <p className="mt-3 text-sm leading-7 text-[var(--muted)] sm:text-base">
+                {impact}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <ul className="flex flex-wrap gap-2">
+                {stack.map((tag) => (
+                  <li
+                    key={tag}
+                    className="rounded-full border border-[var(--line)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+
+              <span className="inline-flex items-center gap-2 rounded-full bg-[var(--foreground)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--background)]">
+                View details
+                <FiArrowUpRight className="h-4 w-4" />
               </span>
             </div>
-            <p className="text-base leading-7 text-[var(--muted)] sm:text-lg">
-              {description}
-            </p>
           </div>
-
-          <div className="rounded-[1.5rem] border border-[var(--line)] bg-[rgba(255,255,255,0.34)] p-5 dark:bg-[rgba(255,255,255,0.03)]">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--foreground)]">
-              Product angle
-            </p>
-            <p className="mt-3 text-sm leading-7 text-[var(--muted)] sm:text-base">
-              {impact}
-            </p>
-          </div>
-
-          <ul className="flex flex-wrap gap-2">
-            {stack.map((tag) => (
-              <li
-                key={tag}
-                className="rounded-full border border-[var(--line)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
         </div>
-      </div>
+      </button>
     </motion.article>
   );
 }
