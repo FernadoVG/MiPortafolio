@@ -2,8 +2,17 @@ import React from "react";
 import { CgWorkAlt } from "react-icons/cg";
 import { LuGraduationCap } from "react-icons/lu";
 import acredipucp from "@/public/acredipucp.png";
+import acredipucp1 from "@/public/Acredipucp1.png";
+import acredipucp2 from "@/public/Acredipucp2.png";
+import acredipucp3 from "@/public/Acredipucp3.png";
 import ucarpool from "@/public/ucarpool.jpeg";
+import ucarpool1 from "@/public/ucarpool1.png";
+import ucarpool2 from "@/public/ucarpool2.png";
+import ucarpool3 from "@/public/ucarpool3.png";
 import qarta from "@/public/qarta.png";
+import qarta1 from "@/public/qarta1.jpg";
+import qarta2 from "@/public/qarta2.jpg";
+import qarta3 from "@/public/qarta3.jpg";
 
 export const links = [
   {
@@ -140,6 +149,24 @@ export const projectsData = [
       "Helped translate institutional complexity into a more practical and approachable digital workflow.",
       "Created a stronger user experience foundation for a platform with many stakeholders and dependencies.",
     ],
+    gallery: [
+      {
+        imageUrl: acredipucp,
+        alt: "AcrediPUCP main preview",
+      },
+      {
+        imageUrl: acredipucp1,
+        alt: "AcrediPUCP dashboard view",
+      },
+      {
+        imageUrl: acredipucp2,
+        alt: "AcrediPUCP workflow detail",
+      },
+      {
+        imageUrl: acredipucp3,
+        alt: "AcrediPUCP records interface",
+      },
+    ],
     imageUrl: acredipucp,
   },
   {
@@ -165,6 +192,24 @@ export const projectsData = [
       "Reached the top 100 in Jump Chile, helping validate the concept beyond a local classroom setting.",
       "Strengthened my experience combining founder mindset, product thinking, and technical leadership in one initiative.",
     ],
+    gallery: [
+      {
+        imageUrl: ucarpool,
+        alt: "Ucarpool main preview",
+      },
+      {
+        imageUrl: ucarpool1,
+        alt: "Ucarpool onboarding flow",
+      },
+      {
+        imageUrl: ucarpool2,
+        alt: "Ucarpool mobile screen detail",
+      },
+      {
+        imageUrl: ucarpool3,
+        alt: "Ucarpool route map view",
+      },
+    ],
     imageUrl: ucarpool,
   },
   {
@@ -189,6 +234,24 @@ export const projectsData = [
       "Created a stronger identity for the concept through clearer positioning and interaction design.",
       "Explored retention-oriented mechanics that could support repeat usage and merchant value.",
       "Served as a practical exercise in combining product strategy, frontend execution, and business-model thinking.",
+    ],
+    gallery: [
+      {
+        imageUrl: qarta,
+        alt: "Qarta main preview",
+      },
+      {
+        imageUrl: qarta1,
+        alt: "Qarta mobile home view",
+      },
+      {
+        imageUrl: qarta2,
+        alt: "Qarta community interface",
+      },
+      {
+        imageUrl: qarta3,
+        alt: "Qarta commerce feed detail",
+      },
     ],
     imageUrl: qarta,
   },

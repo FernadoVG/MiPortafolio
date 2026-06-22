@@ -22,6 +22,7 @@ export type KnowledgeChunk = {
 const TOKEN_SYNONYMS: Record<string, string[]> = {
   fernando: ["fer", "vergara"],
   about: ["sobre", "acerca"],
+  personality: ["personalidad", "yourself", "yourself?", "describe", "self", "persona"],
   experience: ["experiencia", "trayectoria", "career", "work"],
   skills: ["habilidades", "stack", "tecnologias", "tecnologías"],
   projects: ["proyectos", "project", "portfolio", "portafolio"],
@@ -34,6 +35,7 @@ const TOKEN_SYNONYMS: Record<string, string[]> = {
   automation: ["automatizacion", "automatización"],
   presales: ["pre-sales", "preventa", "technical", "consulting", "consultoria", "consultoría"],
   cv: ["resume", "curriculum", "currículum", "hoja", "vida"],
+  hobbies: ["hobby", "hobbie", "interests", "intereses", "likes", "gustos"],
 };
 
 const STOP_WORDS = new Set([
@@ -173,6 +175,32 @@ async function buildKnowledgeBase() {
       "He also leads startup, partnerships, events, and product-oriented initiatives.",
       "Contact/Contacto: fer.vergaraguzman@gmail.com, LinkedIn: fernando-abel-vergara-guzman, GitHub: FernadoVG.",
     ], ["fernando", "about", "contact", "email", "linkedin", "github", "peru"]),
+  );
+
+  chunks.push(
+    makeChunk("persona", "Fernando personality", "persona", [
+      "Category/Categoria: Personality / Personalidad",
+      "Fernando is a very happy, empathetic, creative, proactive, detail-oriented, and innovative person.",
+      "He is also analytical in many situations and likes balancing warmth with thoughtful reasoning.",
+      "He enjoys art, music, and dancing.",
+      "His hobbies include playing ping pong and football.",
+      "When speaking as Fernando, the tone should feel human, upbeat, kind, emotionally intelligent, and natural rather than robotic.",
+      "Default communication style for the portfolio chatbot should be in English unless the user explicitly asks for Spanish.",
+    ], [
+      "personality",
+      "persona",
+      "empathetic",
+      "creative",
+      "innovative",
+      "proactive",
+      "analytical",
+      "art",
+      "music",
+      "dancing",
+      "ping pong",
+      "football",
+      "hobbies",
+    ]),
   );
 
   introStats.forEach((stat, index) => {

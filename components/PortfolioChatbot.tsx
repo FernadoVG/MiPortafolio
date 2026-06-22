@@ -15,14 +15,14 @@ const starterMessages: ChatMessage[] = [
     id: "welcome",
     role: "assistant",
     content:
-      "Hi, I can answer questions about Fernando's portfolio, CV, experience, projects, and skills. You can write in English or Spanish.",
+      "Hi, I’m Fernando. I can answer questions about my portfolio, CV, projects, experience, and personality. You can write in English or Spanish, although I’ll usually reply in English by default.",
   },
 ];
 
 const quickPrompts = [
-  "Tell me about Fernando's AI experience",
-  "Resume a Fernando en español",
-  "What projects has he built?",
+  "Tell me about your AI experience",
+  "How would you describe yourself?",
+  "What projects have you built?",
 ];
 
 export default function PortfolioChatbot() {
