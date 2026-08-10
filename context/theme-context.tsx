@@ -1,6 +1,11 @@
 "use client";
 
-import React, { useEffect, useState, createContext, useContext } from "react";
+import React, {
+    useEffect,
+    createContext,
+    useContext,
+    useSyncExternalStore,
+} from "react";
 
 type Theme = "light" | "dark";
 
@@ -11,36 +16,70 @@ type ThemeContextProviderProps = {
 type ThemeContextType = {
     theme: Theme;
     toggleTheme: () => void;
+    isThemeReady: boolean;
 };
 
 const ThemeContext = createContext<ThemeContextType | null>(null);
 
+// The theme lives in localStorage and in the OS preference, both of which only
+// exist in the browser. useSyncExternalStore lets us read them without making the
+// server and the client disagree during hydration: React renders the server
+// snapshot first, then re-renders with the real value once hydration finishes.
+const listeners = new Set<() => void>();
+
+function emitThemeChange() {
+    for (const listener of listeners) {
+        listener();
+    }
+}
+
+function subscribe(onStoreChange: () => void) {
+    listeners.add(onStoreChange);
+    window.addEventListener("storage", onStoreChange);
+
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    media.addEventListener("change", onStoreChange);
+
+    return () => {
+        listeners.delete(onStoreChange);
+        window.removeEventListener("storage", onStoreChange);
+        media.removeEventListener("change", onStoreChange);
+    };
+}
+
+function getThemeSnapshot(): Theme {
+    const stored = window.localStorage.getItem("theme") as Theme | null;
+
+    if (stored === "light" || stored === "dark") {
+        return stored;
+    }
+
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+}
+
 export default function ThemeContextProvider({
     children,
 }: ThemeContextProviderProps) {
-    const [theme, setTheme] = useState<Theme>(() => {
-        if (typeof window === "undefined") {
-        return "light";
-        }
-
-        const localTheme = window.localStorage.getItem("theme") as Theme | null;
-
-        if (localTheme) {
-        return localTheme;
-        }
-
-        return window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-    });
+    const theme = useSyncExternalStore(
+        subscribe,
+        getThemeSnapshot,
+        () => "light" as Theme
+    );
+    const isThemeReady = useSyncExternalStore(
+        subscribe,
+        () => true,
+        () => false
+    );
 
     const toggleTheme = () => {
-        setTheme(theme === "light" ? "dark" : "light");
+        window.localStorage.setItem("theme", theme === "light" ? "dark" : "light");
+        emitThemeChange();
     };
 
     useEffect(() => {
         document.documentElement.classList.toggle("dark", theme === "dark");
-        window.localStorage.setItem("theme", theme);
     }, [theme]);
 
     return (
@@ -48,6 +87,7 @@ export default function ThemeContextProvider({
         value={{
             theme,
             toggleTheme,
+            isThemeReady,
         }}
         >
         {children}

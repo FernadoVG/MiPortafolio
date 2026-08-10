@@ -1,14 +1,22 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import SectionHeading from "./section-heading";
-import { certificatesData } from "@/lib/data";
+import { certificatesData, siteSections } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
 import { FiDownload } from "react-icons/fi";
 
+const INITIAL_VISIBLE = 6;
+
 export default function Certificates() {
   const { ref } = useSectionInView("Certificates", 0.2);
+  const [showAll, setShowAll] = useState(false);
+
+  const visibleCertificates = showAll
+    ? certificatesData
+    : certificatesData.slice(0, INITIAL_VISIBLE);
+  const hiddenCount = certificatesData.length - INITIAL_VISIBLE;
 
   return (
     <section
@@ -18,32 +26,34 @@ export default function Certificates() {
     >
       <div className="mb-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
         <div className="space-y-4">
-          <p className="section-kicker">Credentials</p>
-          <SectionHeading>Certificates, awards, and learning milestones.</SectionHeading>
+          <p className="section-kicker">{siteSections.certificates.kicker}</p>
+          <SectionHeading>{siteSections.certificates.heading}</SectionHeading>
         </div>
         <p className="max-w-2xl text-lg leading-8 text-[var(--muted)]">
-          This gallery is ready for both a small curated set and a larger
-          collection. Each card shows the PDF preview directly, includes a
-          short description, and lets visitors download the file with one click.
+          {siteSections.certificates.intro}
         </p>
       </div>
 
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {certificatesData.map((certificate, index) => (
+        {visibleCertificates.map((certificate, index) => (
           <motion.article
-            key={`${certificate.title}-${certificate.date}`}
+            key={certificate.fileUrl}
             initial={{ opacity: 0, y: 36 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ delay: index * 0.06 }}
+            transition={{ delay: (index % INITIAL_VISIBLE) * 0.06 }}
             className="surface-card group flex h-full flex-col overflow-hidden rounded-[2rem]"
           >
-            <div className="relative border-b border-[var(--line)] bg-[var(--card-strong)]">
+            <div className="relative h-72 border-b border-[var(--line)] bg-[var(--card-strong)]">
               <iframe
                 title={certificate.title}
                 src={`${certificate.fileUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
-                className="h-72 w-full pointer-events-none"
+                className="pointer-events-none h-full w-full"
               />
+
+              <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-[rgba(17,17,17,0.62)] px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-sm">
+                {certificate.category}
+              </span>
 
               <a
                 href={certificate.fileUrl}
@@ -94,6 +104,18 @@ export default function Certificates() {
           </motion.article>
         ))}
       </div>
+
+      {hiddenCount > 0 && (
+        <div className="mt-10 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowAll((previous) => !previous)}
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--card)] px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-[var(--foreground)] hover:scale-[1.02] hover:opacity-90"
+          >
+            {showAll ? "Show fewer" : `Show all ${certificatesData.length} certificates`}
+          </button>
+        </div>
+      )}
     </section>
   );
 }

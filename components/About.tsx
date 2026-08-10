@@ -3,11 +3,12 @@
 import React from "react";
 import { motion } from "framer-motion";
 import SectionHeading from "./section-heading";
-import { profilePillars } from "@/lib/data";
+import { profilePillars, siteSections } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
 
 export default function About() {
   const { ref } = useSectionInView("About", 0.45);
+  const { kicker, heading, paragraphs } = siteSections.about;
 
   return (
     <motion.section
@@ -20,26 +21,14 @@ export default function About() {
     >
       <div className="mb-8 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
         <div className="space-y-5">
-          <p className="section-kicker">About</p>
-          <SectionHeading>Part consultant. Part builder.</SectionHeading>
+          <p className="section-kicker">{kicker}</p>
+          <SectionHeading>{heading}</SectionHeading>
         </div>
 
         <div className="space-y-6 text-lg leading-8 text-[var(--muted)]">
-          <p>
-            My profile blends technical depth with leadership and execution. As a
-            computer engineer, I currently work in technical presales, focusing on
-            automation and AI tools while helping translate complex technologies
-            into demos, workshops, and solutions that make sense for real clients.
-          </p>
-
-          <p>
-            That technical side is only part of the story. I&apos;ve also led
-            university teams, built strategic alliances, coordinated large-scale
-            events, and now drive a startup for university mobility. I enjoy being
-            the person who can understand the system, explain the opportunity, and
-            mobilize people around it. Experiences in Chile and Finland also gave
-            me a closer look at how innovation teams work in different contexts.
-          </p>
+          {paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
       </div>
 

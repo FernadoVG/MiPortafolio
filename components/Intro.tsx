@@ -7,11 +7,18 @@ import { motion } from "framer-motion";
 import { BsArrowRight, BsLinkedin } from "react-icons/bs";
 import { FaGithubSquare } from "react-icons/fa";
 import { HiDownload } from "react-icons/hi";
-import { introStats } from "@/lib/data";
+import { introStats, siteSections } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
+
+const TONE_CLASS = {
+  default: "",
+  accent: "text-[var(--accent)]",
+  olive: "text-[var(--olive)]",
+} as const;
 
 export default function Intro() {
   const { ref } = useSectionInView("Home", 0.45);
+  const { kicker, badges, headline, intro, currentFocus } = siteSections.home;
 
   return (
     <section
@@ -25,32 +32,30 @@ export default function Intro() {
           animate={{ opacity: 1, y: 0 }}
           className="space-y-7"
         >
-          <p className="section-kicker">AI and automation / technical presales / startup leadership</p>
+          <p className="section-kicker">{kicker}</p>
 
           <div className="space-y-5">
             <div className="flex flex-wrap gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
-              <span className="rounded-full border border-[var(--line)] px-4 py-2">
-                based in Peru
-              </span>
-              <span className="rounded-full border border-[var(--line)] px-4 py-2">
-                enterprise + startup perspective
-              </span>
+              {badges.map((badge) => (
+                <span
+                  key={badge}
+                  className="rounded-full border border-[var(--line)] px-4 py-2"
+                >
+                  {badge}
+                </span>
+              ))}
             </div>
 
             <h1 className="editorial-title max-w-4xl text-5xl font-bold leading-[0.94] tracking-[-0.07em] sm:text-6xl lg:text-7xl">
-              I connect
-              <span className="text-[var(--accent)]"> AI, automation, </span>
-              and
-              <span className="text-[var(--olive)]"> product leadership </span>
-              into work that creates real momentum.
+              {headline.map((segment) => (
+                <span key={segment.text} className={TONE_CLASS[segment.tone]}>
+                  {segment.text}
+                </span>
+              ))}
             </h1>
 
             <p className="max-w-2xl text-lg leading-8 text-[var(--muted)] sm:text-xl">
-              I&apos;m Fernando, a computer engineer currently working in technical
-              presales, learning and applying automation and AI tools while building
-              a strong point of view around foundational models, RAG systems, and
-              user-centered solution design. I also lead teams, partnerships, events,
-              and startup initiatives when the opportunity calls for it.
+              {intro}
             </p>
           </div>
 
@@ -119,6 +124,7 @@ export default function Intro() {
                   src="/foto-fer.jpg"
                   alt="Fernando portrait"
                   fill
+                  sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw"
                   priority
                   className="object-cover object-top"
                 />
@@ -126,32 +132,24 @@ export default function Intro() {
 
               <div className="flex flex-col justify-between gap-4 rounded-[1.6rem] border border-[var(--line)] bg-[rgba(255,255,255,0.35)] p-5 dark:bg-[rgba(255,255,255,0.03)]">
                 <div>
-                  <p className="section-kicker">Current focus</p>
+                  <p className="section-kicker">{currentFocus.kicker}</p>
                   <p className="mt-3 text-xl font-semibold leading-8">
-                    AI adoption, automation use cases, enterprise demos, and startup
-                    execution grounded in technical depth.
+                    {currentFocus.statement}
                   </p>
                 </div>
 
                 <div className="space-y-3 border-t border-[var(--line)] pt-4">
-                  <div className="flex items-center justify-between gap-3 text-sm text-[var(--muted)]">
-                    <span>Main angle</span>
-                    <span className="font-semibold text-[var(--foreground)]">
-                      Technical storytelling
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-3 text-sm text-[var(--muted)]">
-                    <span>Preferred arena</span>
-                    <span className="font-semibold text-[var(--foreground)]">
-                      Enterprise innovation
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-3 text-sm text-[var(--muted)]">
-                    <span>Also leading</span>
-                    <span className="font-semibold text-[var(--foreground)]">
-                      Events and startup teams
-                    </span>
-                  </div>
+                  {currentFocus.highlights.map((highlight) => (
+                    <div
+                      key={highlight.label}
+                      className="flex items-center justify-between gap-3 text-sm text-[var(--muted)]"
+                    >
+                      <span>{highlight.label}</span>
+                      <span className="font-semibold text-[var(--foreground)]">
+                        {highlight.value}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>

@@ -4,13 +4,22 @@ Contact: fer.vergaraguzman@gmail.com | (+51) 942346590 | LinkedIn
 
 PROFESSIONAL EXPERIENCE
 Ingram Micro
+Position: Pre-Sales Consultant - Cybersecurity
+Dates: July 2026 - Present
+Highlights:
+- Technical presales consultant for the cybersecurity portfolio.
+- Works with Palo Alto Networks, BeyondTrust, Proofpoint, and Netskope, among other security vendors.
+- Runs demos and proofs of concept, and designs and proposes cybersecurity architectures that exploit the capabilities of each vendor's tools.
+- Meets with partners to generate pipeline and turn technical conversations into concrete client opportunities.
+
+Ingram Micro
 Position: Pre-Sales Technical Consultant - IBM Specialist
-Dates: August 2025 - Present
+Dates: August 2025 - June 2026
 Highlights:
 - Technical presales consultant for IBM solutions.
 - Advisory role for more than 15 partners and clients including major banks and government organizations.
 - Focus areas include AI, automation, security, integration, and observability.
-- Designed and delivered more than 25 demos, POCs, and workshops aligned with real-world use cases.
+- Delivered 30 technical demos and led 5 proofs of concept aligned with real-world use cases, plus workshops.
 - Provided technical evaluation, solution design, and support during presales cycles, including architecture, deployment, and product adoption guidance.
 
 IBM
@@ -37,6 +46,7 @@ Developer tooling: Monorepos, Vite, Git/GitHub, ESLint, Prettier, code generatio
 Databases: MySQL, Oracle, PostgreSQL, SingleStore, MongoDB.
 Enterprise tools: Power BI, Excel, SAP.
 IBM technologies: watsonx, Instana, Guardium, API Connect, webMethods.
+Cybersecurity vendors: Palo Alto Networks, BeyondTrust, Proofpoint, Netskope, Guardium.
 
 ACADEMIC BACKGROUND
 Pontifical Catholic University of Peru (PUCP) - B.S. in Computer Engineering - 2024.
@@ -62,6 +72,16 @@ Highlights:
 - The startup received 35,000 soles in funding.
 - Won a sponsored innovation trip to Chile.
 - Ranked among the Top 100 startups in Jump Chile 2024.
+- Launched as a pilot at the university, reaching 1,400 registered users in three weeks: 200 drivers and 1,200 passengers.
+- The pilot obtained a Net Promoter Score (NPS) of 41.
+
+Qarta Web
+Position: Designer and Frontend Developer
+Highlights:
+- Sole designer and developer of the public Qarta website, live at https://qartapuntos.com.
+- Designed the whole interface from scratch, with no template or external design handoff.
+- Built with TypeScript and Next.js, including the animation work across the page.
+- Separate from the Qarta App work, where the role was product manager.
 
 LANGUAGES
 Spanish: Native.

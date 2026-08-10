@@ -5,7 +5,7 @@ import React from "react";
 import { BsMoon, BsSun } from "react-icons/bs";
 
 export default function ThemeSwitch() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme, isThemeReady } = useTheme();
 
   return (
     <button
@@ -13,7 +13,9 @@ export default function ThemeSwitch() {
       onClick={toggleTheme}
       aria-label="Toggle theme"
     >
-      {theme === "light" ? <BsMoon /> : <BsSun />}
+      {/* The icon depends on a value only the browser knows, so it stays empty
+          until the theme is resolved on the client. */}
+      {isThemeReady && (theme === "light" ? <BsMoon /> : <BsSun />)}
     </button>
   );
 }

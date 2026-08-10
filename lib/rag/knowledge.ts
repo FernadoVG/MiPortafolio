@@ -5,8 +5,10 @@ import {
   certificatesData,
   experiencesData,
   introStats,
+  links,
   profilePillars,
   projectsData,
+  siteSections,
   skillGroups,
 } from "@/lib/data";
 import { cvText } from "@/lib/rag/cvText";
@@ -29,6 +31,24 @@ const TOKEN_SYNONYMS: Record<string, string[]> = {
   certificates: ["certificados", "constancias", "awards", "premios", "courses", "cursos"],
   blog: ["ideas", "posts", "publicaciones", "comentarios", "reflexiones"],
   education: ["educacion", "educación", "estudios", "university", "universidad"],
+  degree: ["bachiller", "grado", "titulo", "título", "pucp", "graduated", "graduado"],
+  thesis: ["tesis", "tesista", "xpostem", "asistente", "assistant", "chatbot"],
+  focus: ["enfoque", "current", "actual", "priorities", "prioridades"],
+  cybersecurity: [
+    "ciberseguridad",
+    "seguridad",
+    "security",
+    "cyber",
+    "paloalto",
+    "beyondtrust",
+    "proofpoint",
+    "netskope",
+    "firewall",
+    "architectures",
+    "arquitecturas",
+  ],
+  demos: ["demo", "poc", "pocs", "proof", "prueba", "pruebas", "concept", "concepto"],
+  website: ["site", "sitio", "web", "page", "pagina", "página", "section", "seccion", "sección"],
   contact: ["contacto", "email", "correo", "linkedin", "github"],
   startup: ["emprendimiento", "founder", "ucrapool", "ucarpool"],
   ai: ["artificial", "inteligencia"],
@@ -203,6 +223,139 @@ async function buildKnowledgeBase() {
     ]),
   );
 
+  // Everything the visitor can actually read on the page, section by section.
+  const { home, about, projects, certificates, skills, experience, contact, footer } =
+    siteSections;
+
+  chunks.push(
+    makeChunk("site-navigation", "Portfolio sections", "website", [
+      "Category/Categoria: Website navigation / Navegacion del portafolio",
+      `Sections/Secciones: ${links.map((link) => link.name).join(", ")}`,
+      "These are the sections a visitor can browse on fernando's portfolio site.",
+    ], ["website", "portfolio", "portafolio", "sections", "secciones", "navigation", "menu"]),
+  );
+
+  chunks.push(
+    makeChunk("site-home", "Home section", "website", [
+      "Category/Categoria: Website home / Seccion de inicio",
+      `Kicker: ${home.kicker}`,
+      `Badges/Etiquetas: ${home.badges.join(", ")}`,
+      `Headline/Titular: ${home.headline.map((segment) => segment.text).join("")}`,
+      `Intro/Introduccion: ${home.intro}`,
+    ], ["home", "inicio", "headline", "intro", "website", "portfolio"]),
+  );
+
+  chunks.push(
+    makeChunk("site-current-focus", "Current focus", "website", [
+      "Category/Categoria: Current focus / Enfoque actual",
+      `Current focus/Enfoque actual: ${home.currentFocus.statement}`,
+      ...home.currentFocus.highlights.map(
+        (highlight) => `${highlight.label}: ${highlight.value}`,
+      ),
+    ], [
+      "focus",
+      "enfoque",
+      "current",
+      "actual",
+      "priorities",
+      "prioridades",
+      ...home.currentFocus.highlights.map((highlight) => highlight.value),
+    ]),
+  );
+
+  chunks.push(
+    makeChunk("site-about", "About section", "website", [
+      "Category/Categoria: Website about / Seccion sobre mi",
+      `Heading/Titulo: ${about.heading}`,
+      ...about.paragraphs,
+    ], ["about", "sobre", "profile", "perfil", "website", "consultant", "builder"]),
+  );
+
+  chunks.push(
+    makeChunk("site-projects", "Projects section intro", "website", [
+      "Category/Categoria: Website projects / Seccion de proyectos",
+      `Heading/Titulo: ${projects.heading}`,
+      projects.intro,
+      `Projects listed/Proyectos listados: ${projectsData
+        .map((project) => project.title)
+        .join(", ")}`,
+    ], ["projects", "proyectos", "website", "selected work", "case study"]),
+  );
+
+  chunks.push(
+    makeChunk("site-certificates", "Certificates section intro", "website", [
+      "Category/Categoria: Website certificates / Seccion de certificados",
+      `Heading/Titulo: ${certificates.heading}`,
+      certificates.intro,
+      `Total certificates/Total de certificados: ${certificatesData.length}`,
+      `Certificates listed/Certificados listados: ${certificatesData
+        .map((certificate) => certificate.title)
+        .join(", ")}`,
+    ], ["certificates", "certificados", "credentials", "website", "gallery"]),
+  );
+
+  chunks.push(
+    makeChunk("site-skills", "Skills section intro", "website", [
+      "Category/Categoria: Website skills / Seccion de habilidades",
+      `Heading/Titulo: ${skills.heading}`,
+      skills.intro,
+      `Groups/Grupos: ${skillGroups.map((group) => group.title).join(", ")}`,
+    ], ["skills", "habilidades", "capabilities", "stack", "website"]),
+  );
+
+  chunks.push(
+    makeChunk("site-experience", "Experience section intro", "website", [
+      "Category/Categoria: Website experience / Seccion de experiencia",
+      `Heading/Titulo: ${experience.heading}`,
+      experience.intro,
+      `Roles listed/Roles listados: ${experiencesData
+        .map((item) => `${item.title} (${item.location}, ${item.date})`)
+        .join("; ")}`,
+    ], ["experience", "experiencia", "career", "trayectoria", "website"]),
+  );
+
+  chunks.push(
+    makeChunk("site-contact", "Contact section", "website", [
+      "Category/Categoria: Website contact / Seccion de contacto",
+      `Heading/Titulo: ${contact.heading}`,
+      contact.intro,
+      `Email/Correo: ${contact.email}`,
+      `LinkedIn: ${contact.linkedin}`,
+      `GitHub: ${contact.github}`,
+      "The portfolio also has a contact form that sends a message directly to Fernando.",
+    ], [
+      "contact",
+      "contacto",
+      "email",
+      "correo",
+      "linkedin",
+      "github",
+      "form",
+      "formulario",
+      "website",
+    ]),
+  );
+
+  chunks.push(
+    makeChunk("site-footer", "Site footer and how the portfolio is built", "website", [
+      "Category/Categoria: Website footer / Pie de pagina",
+      `Name/Nombre: ${footer.name}`,
+      `Tagline/Lema: ${footer.tagline}`,
+      `How the site is built/Como esta construido el sitio: ${footer.builtWith}`,
+      "The portfolio itself is a Next.js application, and this chatbot answers using a retrieval layer built on the same content.",
+    ], [
+      "footer",
+      "website",
+      "sitio",
+      "nextjs",
+      "typescript",
+      "tailwind",
+      "built",
+      "construido",
+      "chatbot",
+    ]),
+  );
+
   introStats.forEach((stat, index) => {
     chunks.push(
       makeChunk(`intro-stat-${index + 1}`, `Intro stat ${index + 1}`, "about", [
@@ -240,14 +393,32 @@ async function buildKnowledgeBase() {
       makeChunk(`project-${index + 1}`, project.title, "project", [
         `Category/Categoria: Project / Proyecto`,
         `Title/Titulo: ${project.title}`,
+        `Type/Tipo: ${project.eyebrow}`,
         `Role/Rol: ${project.role}`,
         `Description/Descripcion: ${project.description}`,
         `Impact/Impacto: ${project.impact}`,
+        `Spotlight/Destacado: ${project.spotlight}`,
         `Overview/Resumen: ${project.overview}`,
         `Contributions/Aportes: ${project.contributions.join(" ")}`,
         `Outcomes/Resultados: ${project.outcomes.join(" ")}`,
         `Stack: ${project.stack.join(", ")}`,
-      ], ["projects", "project", "proyectos", project.title, project.role, ...project.stack]),
+        project.liveLinks.length
+          ? `Where to find it live/Donde verlo en vivo: ${project.liveLinks
+              .map((link) => `${link.label} ${link.url}`)
+              .join(" | ")}`
+          : null,
+        `Screens shown on the portfolio/Pantallas mostradas: ${project.gallery
+          .map((item) => item.alt)
+          .join(", ")}`,
+      ], [
+        "projects",
+        "project",
+        "proyectos",
+        project.title,
+        project.eyebrow,
+        project.role,
+        ...project.stack,
+      ]),
     );
   });
 
@@ -255,11 +426,21 @@ async function buildKnowledgeBase() {
     chunks.push(
       makeChunk(`certificate-${index + 1}`, certificate.title, "certificate", [
         `Category/Categoria: Certificate / Certificado`,
+        `Area/Area: ${certificate.category}`,
         `Title/Titulo: ${certificate.title}`,
         `Issuer/Emisor: ${certificate.issuer}`,
         `Date/Fecha: ${certificate.date}`,
         `Description/Descripcion: ${certificate.description}`,
-      ], ["certificates", "certificate", "certificados", "award", "course", certificate.title]),
+      ], [
+        "certificates",
+        "certificate",
+        "certificados",
+        "award",
+        "course",
+        certificate.category,
+        certificate.title,
+        certificate.issuer,
+      ]),
     );
   });
 

@@ -2,7 +2,7 @@
 
 import React from "react";
 import SectionHeading from "./section-heading";
-import { skillGroups } from "@/lib/data";
+import { skillGroups, siteSections } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
 import { motion } from "framer-motion";
 
@@ -17,13 +17,11 @@ export default function Skills() {
     >
       <div className="mb-10 grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
         <div className="space-y-4">
-          <p className="section-kicker">Capabilities</p>
-          <SectionHeading>The stack behind the delivery.</SectionHeading>
+          <p className="section-kicker">{siteSections.skills.kicker}</p>
+          <SectionHeading>{siteSections.skills.heading}</SectionHeading>
         </div>
         <p className="max-w-2xl text-lg leading-8 text-[var(--muted)]">
-          Instead of listing everything as one long cloud, I grouped the tools
-          around how I actually use them: building interfaces, shaping systems,
-          and supporting enterprise solution work.
+          {siteSections.skills.intro}
         </p>
       </div>
 

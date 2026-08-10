@@ -19,6 +19,8 @@ export default function Project({
   role,
   stack,
   imageUrl,
+  imageFit,
+  liveLinks,
   index,
   onOpen,
 }: ProjectProps) {
@@ -53,7 +55,12 @@ export default function Project({
               src={imageUrl}
               alt={`${title} project preview`}
               fill
-              className="object-cover transition duration-500 hover:scale-[1.03]"
+              // Without this Next assumes 100vw and requests a variant sized for
+              // the whole screen, for a slot that is only about half of it.
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className={`${
+                imageFit === "contain" ? "object-contain p-8" : "object-cover"
+              } transition duration-500 hover:scale-[1.03]`}
             />
           </div>
 
@@ -64,9 +71,19 @@ export default function Project({
                 <h3 className="editorial-title text-3xl font-bold tracking-[-0.05em] sm:text-4xl">
                   {title}
                 </h3>
-                <span className="rounded-full border border-[var(--line)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-                  {role}
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  {/* An <a> here would sit inside the card's <button>, which is
+                      invalid nesting. The real link lives in the modal. */}
+                  {liveLinks.length > 0 ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--olive)] px-3 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--background)]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                      Live
+                    </span>
+                  ) : null}
+                  <span className="rounded-full border border-[var(--line)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                    {role}
+                  </span>
+                </div>
               </div>
               <p className="text-base leading-7 text-[var(--muted)] sm:text-lg">
                 {description}

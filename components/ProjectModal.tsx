@@ -3,10 +3,17 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiArrowUpRight, FiX } from "react-icons/fi";
+import { FiArrowUpRight, FiExternalLink, FiX } from "react-icons/fi";
+import { FaAppStoreIos, FaGooglePlay } from "react-icons/fa";
 import { projectsData } from "@/lib/data";
 
 type ProjectRecord = (typeof projectsData)[number];
+
+const LIVE_LINK_ICON = {
+  web: FiExternalLink,
+  appStore: FaAppStoreIos,
+  googlePlay: FaGooglePlay,
+} as const;
 
 type ProjectModalProps = {
   project: ProjectRecord | null;
@@ -168,6 +175,24 @@ export default function ProjectModal({
                   <span className="rounded-full border border-[rgba(39,35,29,0.12)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#5f594f] dark:border-[rgba(255,247,234,0.12)] dark:text-[#d9d0c3]">
                     Detailed case study
                   </span>
+
+                  {project.liveLinks.map((link) => {
+                    const Icon = LIVE_LINK_ICON[link.kind];
+
+                    return (
+                      <a
+                        key={link.url}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white hover:opacity-90"
+                      >
+                        <Icon className="h-4 w-4" />
+                        {link.label}
+                        <FiArrowUpRight className="h-4 w-4" />
+                      </a>
+                    );
+                  })}
                 </div>
 
                 <p className="text-lg leading-8 text-[#171612] dark:text-[#f4eee3]">

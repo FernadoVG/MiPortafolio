@@ -2,7 +2,7 @@
 
 import React from "react";
 import SectionHeading from "./section-heading";
-import { experiencesData } from "@/lib/data";
+import { experiencesData, siteSections } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
 import { motion } from "framer-motion";
 
@@ -13,13 +13,11 @@ export default function Experience() {
     <section id="experience" ref={ref} className="scroll-mt-28 py-18 sm:py-24">
       <div className="mb-10 grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
         <div className="space-y-4">
-          <p className="section-kicker">Experience</p>
-          <SectionHeading>A path shaped by enterprise technology.</SectionHeading>
+          <p className="section-kicker">{siteSections.experience.kicker}</p>
+          <SectionHeading>{siteSections.experience.heading}</SectionHeading>
         </div>
         <p className="max-w-2xl text-lg leading-8 text-[var(--muted)]">
-          My career has grown through consulting, support, demos, operations,
-          and product-oriented execution. Each step strengthened the way I
-          connect technical detail with real user and business needs.
+          {siteSections.experience.intro}
         </p>
       </div>
 

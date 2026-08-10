@@ -4,6 +4,7 @@ import React from "react";
 import SectionHeading from "./section-heading";
 import { motion } from "framer-motion";
 import { useSectionInView } from "@/lib/hooks";
+import { siteSections } from "@/lib/data";
 import { sendEmail } from "@/actions/sendEmail";
 import SubmitBtn from "./SubmitBtn";
 import toast from "react-hot-toast";
@@ -24,15 +25,13 @@ export default function Contact() {
       <div className="surface-card rounded-[2rem] p-7 sm:p-10 lg:p-12">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="space-y-5">
-            <p className="section-kicker">Contact</p>
-            <SectionHeading>Let&apos;s build something useful.</SectionHeading>
+            <p className="section-kicker">{siteSections.contact.kicker}</p>
+            <SectionHeading>{siteSections.contact.heading}</SectionHeading>
             <p className="max-w-xl text-lg leading-8 text-[var(--muted)]">
-              If you&apos;re exploring AI, automation, enterprise demos,
-              product ideas, or a technically grounded web experience, I&apos;d
-              be happy to connect.
+              {siteSections.contact.intro}
             </p>
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
-              fer.vergaraguzman@gmail.com
+              {siteSections.contact.email}
             </p>
           </div>
 
