@@ -115,7 +115,11 @@ export default function ProjectModal({
                         src={selectedImage.imageUrl}
                         alt={selectedImage.alt}
                         fill
-                        className="object-cover"
+                        className={
+                          project.imageFit === "contain"
+                            ? "object-contain p-4"
+                            : "object-cover"
+                        }
                         sizes="(max-width: 1024px) 100vw, 55vw"
                       />
                     </button>
