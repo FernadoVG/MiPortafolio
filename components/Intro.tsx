@@ -77,21 +77,29 @@ export default function Intro() {
               <HiDownload className="text-base" />
             </a>
 
-            <a
-              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--card-strong)] text-xl text-[var(--foreground)]"
-              href="https://www.linkedin.com/in/fernando-abel-vergara-guzman"
-              target="_blank"
-            >
-              <BsLinkedin />
-            </a>
+            {/* Kept in their own row so they sit side by side on mobile instead
+                of stacking as two lonely circles under the buttons. */}
+            <div className="flex items-center justify-center gap-3 sm:justify-start">
+              <a
+                className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--card-strong)] text-xl text-[var(--foreground)] hover:scale-105"
+                href={siteSections.contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+              >
+                <BsLinkedin />
+              </a>
 
-            <a
-              className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--card-strong)] text-2xl text-[var(--foreground)]"
-              href="https://github.com/FernadoVG"
-              target="_blank"
-            >
-              <FaGithubSquare />
-            </a>
+              <a
+                className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--card-strong)] text-2xl text-[var(--foreground)] hover:scale-105"
+                href={siteSections.contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+              >
+                <FaGithubSquare />
+              </a>
+            </div>
           </div>
 
           <div className="grid gap-3 pt-2 sm:grid-cols-3">

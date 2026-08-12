@@ -1,0 +1,88 @@
+import type { IconType } from "react-icons";
+import {
+  SiAnthropic,
+  SiBootstrap,
+  SiCplusplus,
+  SiFramer,
+  SiGithub,
+  SiGraphql,
+  SiHtml5,
+  SiJavascript,
+  SiMongodb,
+  SiMysql,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiOpenapiinitiative,
+  SiOracle,
+  SiPaloaltonetworks,
+  SiPostgresql,
+  SiPython,
+  SiReact,
+  SiSinglestore,
+  SiTailwindcss,
+  SiTypescript,
+  SiVite,
+} from "react-icons/si";
+import {
+  FiActivity,
+  FiBarChart2,
+  FiCloud,
+  FiCpu,
+  FiDatabase,
+  FiLayers,
+  FiLock,
+  FiMail,
+  FiSettings,
+  FiShield,
+  FiShuffle,
+  FiTerminal,
+  FiZap,
+} from "react-icons/fi";
+
+// Brand marks where they exist, semantic icons where they don't. The vendors
+// without a Simple Icons entry (Proofpoint, Netskope, BeyondTrust, IBM, Power BI)
+// get an icon that matches what the tool actually does.
+export const SKILL_ICONS: Record<string, IconType> = {
+  TypeScript: SiTypescript,
+  JavaScript: SiJavascript,
+  Python: SiPython,
+  "C++": SiCplusplus,
+
+  React: SiReact,
+  "Next.js": SiNextdotjs,
+  "React Native": SiReact,
+  "Tailwind CSS": SiTailwindcss,
+  "Framer Motion": SiFramer,
+  Bootstrap: SiBootstrap,
+  "HTML/CSS": SiHtml5,
+
+  "Node.js": SiNodedotjs,
+  "REST API design": SiOpenapiinitiative,
+  GraphQL: SiGraphql,
+  PostgreSQL: SiPostgresql,
+  MySQL: SiMysql,
+  MongoDB: SiMongodb,
+  Oracle: SiOracle,
+  SingleStore: SiSinglestore,
+
+  "LLM API integration": FiCpu,
+  MCP: SiAnthropic,
+  "IBM watsonx": FiLayers,
+  "Workflow automation": FiZap,
+  "Process optimization": FiSettings,
+  Scripting: FiTerminal,
+
+  "Palo Alto Networks": SiPaloaltonetworks,
+  BeyondTrust: FiLock,
+  Proofpoint: FiMail,
+  Netskope: FiCloud,
+  Guardium: FiDatabase,
+  "Security architecture": FiShield,
+
+  "IBM Instana": FiActivity,
+  "API Connect": SiOpenapiinitiative,
+  webMethods: FiShuffle,
+  "Power BI": FiBarChart2,
+  "Git/GitHub": SiGithub,
+  Vite: SiVite,
+};

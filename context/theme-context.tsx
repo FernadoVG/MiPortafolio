@@ -47,6 +47,10 @@ function subscribe(onStoreChange: () => void) {
     };
 }
 
+// Dark is the intended look of the site, so it is the default for anyone who has
+// not chosen a theme yet. The OS preference is deliberately not consulted.
+const DEFAULT_THEME: Theme = "dark";
+
 function getThemeSnapshot(): Theme {
     const stored = window.localStorage.getItem("theme") as Theme | null;
 
@@ -54,9 +58,7 @@ function getThemeSnapshot(): Theme {
         return stored;
     }
 
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
+    return DEFAULT_THEME;
 }
 
 export default function ThemeContextProvider({
@@ -65,7 +67,7 @@ export default function ThemeContextProvider({
     const theme = useSyncExternalStore(
         subscribe,
         getThemeSnapshot,
-        () => "light" as Theme
+        () => DEFAULT_THEME
     );
     const isThemeReady = useSyncExternalStore(
         subscribe,

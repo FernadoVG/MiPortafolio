@@ -54,16 +54,16 @@ export const links = [
 export const siteSections = {
   home: {
     kicker: "AI and automation / technical presales / startup leadership",
-    badges: ["based in Peru", "enterprise + startup perspective"],
+    badges: ["UTC-5", "enterprise perspective + startup perspective"],
     headline: [
-      { text: "I connect", tone: "default" },
-      { text: " AI, automation, ", tone: "accent" },
-      { text: "and", tone: "default" },
-      { text: " product leadership ", tone: "olive" },
-      { text: "into work that creates real momentum.", tone: "default" },
+      { text: "I build products", tone: "default" },
+      { text: " and ship them ", tone: "accent" },
+      { text: "and I sell", tone: "default" },
+      { text: " the technical case ", tone: "olive" },
+      { text: "for them.", tone: "default" },
     ],
     intro:
-      "I'm Fernando, a computer engineer working in technical presales, currently focused on cybersecurity: demos, proofs of concept, and security architectures across Palo Alto Networks, BeyondTrust, Proofpoint, and Netskope. I came into it from AI and automation, and I keep building a strong point of view around foundational models, RAG systems, and user-centered solution design. I also lead teams, partnerships, events, and startup initiatives when the opportunity calls for it.",
+      "I'm Fernando, a computer engineer who builds and ships products, with 3+ years of enterprise experience in AI, automation and cybersecurity. I co-founded Ucarpool and led its engineering as CTO. On the enterprise side I design solution architectures and run the demos and POCs that close technical evaluations for banks, government agencies and partners.",
     currentFocus: {
       kicker: "Current focus",
       statement:
@@ -79,15 +79,15 @@ export const siteSections = {
     kicker: "About",
     heading: "Part consultant. Part builder.",
     paragraphs: [
-      "My profile blends technical depth with leadership and execution. As a computer engineer, I currently work in technical presales, focusing on automation and AI tools while helping translate complex technologies into demos, workshops, and solutions that make sense for real clients.",
-      "That technical side is only part of the story. I've also led university teams, built strategic alliances, coordinated large-scale events, and now drive a startup for university mobility. I enjoy being the person who can understand the system, explain the opportunity, and mobilize people around it. Experiences in Chile and Finland also gave me a closer look at how innovation teams work in different contexts.",
+      "I work in technical presales and I ship products on the side which means I spend my week explaining systems I could also have built.",
+      "That technical side is only part of the story. I've also led university teams, built strategic alliances, coordinated large-scale events, and now drive a startup for university mobility. Experiences in Chile and Finland also gave me a closer look at how innovation teams work in different contexts.",
     ],
   },
   projects: {
     kicker: "Selected work",
     heading: "Projects with product thinking behind them.",
     intro:
-      "Inspired by case-study style portfolios, this section highlights not just what I built, but the role I played, the product angle I pushed, and the type of problem each project was trying to solve.",
+      "Not just what I built, but the role I played, the call I pushed for, and the problem each one was actually solving.",
   },
   certificates: {
     kicker: "Credentials",
@@ -125,9 +125,9 @@ export const siteSections = {
 } as const;
 
 export const introStats = [
-  { value: "30", label: "technical demos delivered for partners and enterprise clients" },
-  { value: "5", label: "proofs of concept led from scoping through client presentation" },
-  { value: "1,400", label: "users onboarded in three weeks during the Ucarpool campus pilot" },
+  { value: "50+", label: "demos and POCs delivered for 20+ partners, banks and government agencies" },
+  { value: "1,400", label: "users on Ucarpool in three weeks, at an NPS of 46" },
+  { value: "4", label: "products shipped to production: two on the app stores, one institutional platform and one landing page" },
 ] as const;
 
 export const profilePillars = [
@@ -153,7 +153,7 @@ export const profilePillars = [
     items: [
       "Led public relations initiatives and strategic alliances for Sedipro PUCP while coordinating a 10-person team",
       "Co-managed events with 80+ in-person attendees and helped run CONEGP 2021, a national virtual event with 700+ registered participants",
-      "Currently leading Ucarpool, which went live as a campus pilot and reached 1,400 registered users in three weeks with an NPS of 41, after recognition in PCI 2024, CAP 2024, and Jump Chile",
+      "Currently leading Ucarpool, which went live as a campus pilot and reached 1,400 registered users in three weeks with an NPS of 46, after recognition in PCI 2024, CAP 2024, and Jump Chile",
     ],
   },
 ] as const;
@@ -207,82 +207,29 @@ export const blogPostsData = [
 
 export const projectsData = [
   {
-    title: "AcrediPUCP",
-    eyebrow: "Academic platform",
-    description:
-      "Frontend delivery for a university accreditation platform used to coordinate evidence, process visibility, and faculty workflows across PUCP.",
-    impact:
-      "Balanced institutional complexity with a practical interface that helped different faculties move through accreditation tasks with less friction.",
-    spotlight:
-      "Turned a process-heavy academic workflow into a clearer digital experience for faculty and administrative teams.",
-    role: "Frontend developer",
-    stack: ["React", "Node.js", "MySQL", "Bootstrap", "AWS"],
-    overview:
-      "AcrediPUCP was built to support accreditation efforts that involved a lot of documentation, coordination, and status tracking across university stakeholders. My focus was on creating a frontend experience that made dense institutional processes feel more understandable and operationally manageable.",
-    contributions: [
-      "Designed and implemented interface flows that made evidence submission, review, and tracking easier to follow across different user profiles.",
-      "Worked with the existing platform structure to reduce friction in how faculties navigated tasks, deadlines, and required materials.",
-      "Focused on clarity, consistency, and usability so the product could support process execution rather than add another layer of confusion.",
-    ],
-    outcomes: [
-      "Improved visibility into accreditation workstreams that were previously difficult to follow.",
-      "Helped translate institutional complexity into a more practical and approachable digital workflow.",
-      "Created a stronger user experience foundation for a platform with many stakeholders and dependencies.",
-      "Live and in use by the Faculty of Science and Engineering at acredita.inf.pucp.edu.pe.",
-    ],
-    liveLinks: [
-      {
-        label: "Live platform",
-        url: "https://acredita.inf.pucp.edu.pe/",
-        kind: "web",
-      },
-    ],
-    gallery: [
-      {
-        imageUrl: acredipucp,
-        alt: "AcrediPUCP main preview",
-      },
-      {
-        imageUrl: acredipucp1,
-        alt: "AcrediPUCP dashboard view",
-      },
-      {
-        imageUrl: acredipucp2,
-        alt: "AcrediPUCP workflow detail",
-      },
-      {
-        imageUrl: acredipucp3,
-        alt: "AcrediPUCP records interface",
-      },
-    ],
-    imageUrl: acredipucp,
-    imageFit: "cover",
-  },
-  {
     title: "Ucarpool",
     eyebrow: "Mobility startup",
     description:
-      "Leading a university-focused carpooling startup, shaping the product vision, technical direction, partnerships, and team coordination around a real mobility pain point. Now live as a campus pilot.",
+      "The first carpooling app in Peru built for closed communities. I co-founded it and led engineering as CTO, acting as PM for a team of 6. Live on iOS and Android.",
     impact:
-      "The pilot launched at the university and reached 1,400 registered users in three weeks, 200 drivers and 1,200 passengers, with an NPS of 41. That came on top of recognition in PCI 2024 and CAP 2024 at PUCP and a top 100 spot in Jump Chile.",
+      "The pilot launched at the university and reached 1,400 registered users in three weeks, 200 drivers and 1,200 passengers, with an NPS of 46. It raised 11,000 USD in funding, won a sponsored innovation trip to Chile, and ranked Top 100 in Jump Chile 2024.",
     spotlight:
-      "Built around a real campus mobility problem, and validated with a live pilot instead of staying at the pitch stage.",
-    role: "Founder, PM, and technical lead",
-    stack: ["React Native", "Node.js", "Google APIs", "Product Strategy"],
+      "A campus mobility problem taken all the way to two app stores and a live pilot with 1,400 users.",
+    role: "Co-founder and CTO",
+    stack: ["React Native", "Node.js", "Google Maps APIs", "Monorepo"],
     overview:
-      "Ucarpool started from a simple but high-friction problem: students with similar routes still moved independently, losing time, money, and convenience. I led the initiative from the product side and the technical side, shaping the concept, narrative, prototype direction, and the startup momentum around it, all the way to a live pilot on campus.",
+      "Ucarpool started from a simple but high-friction problem: students with similar routes still moved independently, losing time, money, and convenience. I led it from both sides, product and engineering, from concept to a live pilot on campus.",
     contributions: [
-      "Defined the product vision, user value proposition, and the roadmap for validating the idea inside the university context.",
-      "Coordinated technical decisions, team execution, and external storytelling for programs, recognitions, and startup opportunities.",
-      "Took the product from concept to a real campus pilot, covering onboarding for both sides of the marketplace and measuring satisfaction with NPS.",
-      "Connected the solution to practical mobility behavior instead of treating it as just another app idea without adoption logic.",
+      "Led technical architecture, roadmap, and delivery as CTO and acting PM for a team of 6, on React Native, Node.js, and the Google Maps and Places APIs over a shared monorepo.",
+      "Defined the product vision, user value proposition, and the roadmap for validating the idea inside a closed university community.",
+      "Took the product from concept to a live pilot on both app stores, covering onboarding for the two sides of the marketplace and measuring satisfaction with NPS.",
+      "Drove the external storytelling that turned the project into funding, innovation programs, and recognitions.",
     ],
     outcomes: [
       "1,400 registered users in the first three weeks of the pilot: 200 drivers and 1,200 passengers.",
-      "NPS of 41 from pilot users, indicating real satisfaction rather than one-time curiosity.",
-      "Recognized in PCI 2024 and CAP 2024 at PUCP.",
-      "Reached the top 100 in Jump Chile, helping validate the concept beyond a local classroom setting.",
-      "Strengthened my experience combining founder mindset, product thinking, and technical leadership in one initiative.",
+      "NPS of 46 from pilot users, indicating real satisfaction rather than one-time curiosity.",
+      "Raised 11,000 USD in funding and won a sponsored innovation trip to Chile.",
+      "Ranked Top 100 in Jump Chile 2024, and recognized in PCI 2024 and CAP 2024 at PUCP.",
       "Published and downloadable on both the App Store and Google Play.",
     ],
     liveLinks: [
@@ -381,7 +328,7 @@ export const projectsData = [
     spotlight:
       "A solo build: no template and no design handoff, from blank canvas to a live site in production.",
     role: "Design and frontend developer",
-    stack: ["TypeScript", "Next.js", "UI design", "Web animation", "Responsive layout"],
+    stack: ["TypeScript", "Next.js", "Tailwind CSS", "Framer Motion", "SQL"],
     overview:
       "Qarta App needed a public face that could explain a loyalty product to business owners who had never heard of it. I took the whole thing on my own: I designed the layout and visual language from zero and then implemented it, building the page as a narrative that walks from the headline promise through what Qarta actually is, the feature set, social proof from real merchants, and finally the download.",
     contributions: [
@@ -426,6 +373,58 @@ export const projectsData = [
     // fill a tall card would cut the logo in half.
     imageFit: "contain",
   },
+  {
+    title: "AcrediPUCP",
+    eyebrow: "Academic platform",
+    description:
+      "Frontend delivery for a university accreditation platform used to coordinate evidence, process visibility, and faculty workflows across PUCP.",
+    impact:
+      "I negotiated with university authorities and secured the acquisition of the system, so a student project became an official institutional platform still in use today.",
+    spotlight:
+      "Turned a process-heavy academic workflow into a clearer digital experience for faculty and administrative teams.",
+    role: "Frontend developer",
+    stack: ["React", "Node.js", "MySQL", "Bootstrap", "AWS"],
+    overview:
+      "AcrediPUCP was built to support accreditation efforts that involved a lot of documentation, coordination, and status tracking across university stakeholders. My focus was on creating a frontend experience that made dense institutional processes feel more understandable and operationally manageable.",
+    contributions: [
+      "Negotiated with university authorities to secure the acquisition of the system, turning a student project into official institutional software.",
+      "Built 12+ React screens end to end and integrated them with Node.js APIs and internal academic systems, in a 9-person team over 4 months.",
+      "Led the documentation team and coordinated the presentations that got the platform adopted inside the university.",
+      "Designed interface flows that made evidence submission, review, and tracking easier to follow across different user profiles.",
+    ],
+    outcomes: [
+      "Adopted as the official accreditation platform of Peru's number one university, live at acredita.inf.pucp.edu.pe.",
+      "Improved visibility into accreditation workstreams that were previously difficult to follow.",
+      "Proved I can carry a project past the build and through the institutional decision that gets it used.",
+    ],
+    liveLinks: [
+      {
+        label: "Live platform",
+        url: "https://acredita.inf.pucp.edu.pe/",
+        kind: "web",
+      },
+    ],
+    gallery: [
+      {
+        imageUrl: acredipucp,
+        alt: "AcrediPUCP main preview",
+      },
+      {
+        imageUrl: acredipucp1,
+        alt: "AcrediPUCP dashboard view",
+      },
+      {
+        imageUrl: acredipucp2,
+        alt: "AcrediPUCP workflow detail",
+      },
+      {
+        imageUrl: acredipucp3,
+        alt: "AcrediPUCP records interface",
+      },
+    ],
+    imageUrl: acredipucp,
+    imageFit: "cover",
+  },
 ] as const;
 
 export type CertificateCategory =
@@ -449,7 +448,7 @@ export const certificatesData: Certificate[] = [
   {
     title: "B.S. in Computer Engineering",
     issuer: "Pontificia Universidad Católica del Perú",
-    date: "Apr 2025",
+    date: "Apr 2024",
     category: "Academic",
     description:
       "Bachelor's degree in Science with a mention in Computer Engineering, granted by PUCP in the name of the nation. This is the academic foundation behind everything else in this gallery: software engineering, systems, data, and the engineering judgement I bring to technical presales.",
@@ -458,7 +457,7 @@ export const certificatesData: Certificate[] = [
   {
     title: "Concentration in Artificial Intelligence",
     issuer: "PUCP · Faculty of Science and Engineering",
-    date: "Dec 2025",
+    date: "Dec 2024",
     category: "AI & Data",
     description:
       "Formal AI concentration certified by PUCP across 13.50 credits: Machine Learning, Deep Learning, Advanced Data Mining and Intelligent Systems, and Applications of Computer Science. It is the academic backbone of how I read model behavior, data pipelines, and AI adoption in enterprise conversations.",
@@ -569,17 +568,46 @@ export const skillGroups = [
   {
     title: "Languages",
     description: "Core tools I use to move from idea to implementation.",
-    items: ["Python", "JavaScript", "TypeScript", "C++"],
+    items: ["TypeScript", "JavaScript", "Python", "C++"],
   },
   {
     title: "Frontend",
-    description: "Interfaces, interaction, and polished web delivery.",
-    items: ["React", "Next.js", "HTML/CSS", "Tailwind", "Bootstrap"],
+    description: "Interfaces, interaction, and polished web and mobile delivery.",
+    items: [
+      "React",
+      "Next.js",
+      "React Native",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Bootstrap",
+      "HTML/CSS",
+    ],
   },
   {
     title: "Backend & data",
     description: "APIs, databases, and integration-oriented thinking.",
-    items: ["Node.js", "GraphQL", "MongoDB", "MySQL", "PostgreSQL", "SingleStoreDB"],
+    items: [
+      "Node.js",
+      "REST API design",
+      "GraphQL",
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "Oracle",
+      "SingleStore",
+    ],
+  },
+  {
+    title: "AI & automation",
+    description: "How I turn models and scripts into working business outcomes.",
+    items: [
+      "LLM API integration",
+      "MCP",
+      "IBM watsonx",
+      "Workflow automation",
+      "Process optimization",
+      "Scripting",
+    ],
   },
   {
     title: "Cybersecurity",
@@ -595,9 +623,9 @@ export const skillGroups = [
     ],
   },
   {
-    title: "Enterprise toolkit",
+    title: "Enterprise platforms",
     description: "Platforms I use in consulting, demos, and solution design.",
-    items: ["watsonx", "Instana", "Guardium", "API Connect", "webMethods", "Power BI", "Anthropic tools"],
+    items: ["IBM Instana", "API Connect", "webMethods", "Power BI", "Git/GitHub", "Vite"],
   },
 ] as const;
 
@@ -614,7 +642,7 @@ export const experiencesData = [
     title: "Pre-Sales Technical Consultant - IBM Specialist",
     location: "Ingram Micro, Peru",
     description:
-      "Supported partners and enterprise clients in IBM-related initiatives across AI, automation, security, integration, and observability. I delivered 30 technical demos and led 5 proofs of concept, combining technical discovery, workshops, and solution guidance around AI adoption and automation use cases.",
+      "Technical advisor to 20+ partners and enterprise clients, including Peru's largest banks and government agencies, across AI, automation, security, integration, and observability. Delivered 50+ demos, 5 POCs, and workshops built on real customer use cases, owning solution design and architecture guidance through the presales cycle.",
     icon: React.createElement(CgWorkAlt),
     date: "Aug 2025 - Jun 2026",
   },

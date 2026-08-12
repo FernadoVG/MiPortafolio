@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { FiMessageSquare, FiSend, FiX } from "react-icons/fi";
 
@@ -195,14 +196,48 @@ export default function PortfolioChatbot() {
         ) : null}
       </AnimatePresence>
 
-      <button
+      <motion.button
         type="button"
         onClick={() => setIsOpen((current) => !current)}
-        className="fixed bottom-20 right-5 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#171612] text-[#fffaf2] shadow-[0_16px_40px_rgba(20,16,11,0.22)] hover:scale-105 dark:bg-[var(--foreground)] dark:text-[var(--background)]"
-        aria-label="Open portfolio chatbot"
+        whileHover={{ scale: 1.04 }}
+        whileTap={{ scale: 0.97 }}
+        className="group fixed bottom-20 right-5 z-50 rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--olive)] p-[2px] shadow-[0_16px_40px_rgba(20,16,11,0.3)]"
+        aria-label={isOpen ? "Close portfolio chatbot" : "Chat with Fernando"}
       >
-        <FiMessageSquare className="h-5 w-5" />
-      </button>
+        {/* Soft halo so the button reads as interactive without a twitchy animation. */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -inset-1 -z-10 rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--olive)] opacity-40 blur-lg transition-opacity duration-300 group-hover:opacity-75"
+        />
+
+        {/* The label sits on a solid dark pill: white on the gradient itself
+            would drop below readable contrast at the olive end. */}
+        <span className="flex items-center gap-2.5 rounded-full bg-[#171612] py-1.5 pl-1.5 pr-3 text-[#fffaf2] sm:gap-3 sm:pr-5">
+          <span className="relative shrink-0">
+            <Image
+              src="/foto-fer.jpg"
+              alt=""
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-full object-cover object-top"
+            />
+            <span className="absolute -bottom-0.5 -right-0.5 flex h-3.5 w-3.5 items-center justify-center">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22c55e] opacity-60" />
+              <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-[#171612] bg-[#22c55e]" />
+            </span>
+          </span>
+
+          <span className="hidden text-sm font-semibold tracking-[-0.01em] sm:inline">
+            {isOpen ? "Close chat" : "Ask me anything"}
+          </span>
+
+          {isOpen ? (
+            <FiX className="h-4 w-4 sm:hidden" />
+          ) : (
+            <FiMessageSquare className="h-4 w-4 sm:hidden" />
+          )}
+        </span>
+      </motion.button>
     </>
   );
 }

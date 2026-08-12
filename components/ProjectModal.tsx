@@ -101,8 +101,14 @@ export default function ProjectModal({
               </button>
             </div>
 
-            <div className="grid flex-1 overflow-y-auto lg:grid-cols-[1.1fr_0.9fr]">
-              <div className="flex min-h-[19rem] flex-col border-b border-[rgba(39,35,29,0.12)] bg-[linear-gradient(180deg,rgba(57,77,217,0.18),rgba(0,183,126,0.12))] dark:border-[rgba(255,247,234,0.12)] lg:min-h-full lg:border-b-0 lg:border-r">
+            {/* grid-cols-1 + min-w-0: grid children default to min-width:auto, so
+                the thumbnail strip would push the whole column past the viewport
+                on mobile instead of scrolling inside itself. */}
+            <div className="grid flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[1.1fr_0.9fr]">
+              {/* No min-height here on purpose: the inner preview already claims
+                  19rem, so repeating it left the thumbnail strip with zero room
+                  and it spilled over the text column on mobile. */}
+              <div className="flex min-w-0 flex-col border-b border-[rgba(39,35,29,0.12)] bg-[linear-gradient(180deg,rgba(57,77,217,0.18),rgba(0,183,126,0.12))] dark:border-[rgba(255,247,234,0.12)] lg:min-h-full lg:border-b-0 lg:border-r">
                 <div className="relative min-h-[19rem] flex-1">
                   {selectedImage ? (
                     <button
@@ -115,11 +121,9 @@ export default function ProjectModal({
                         src={selectedImage.imageUrl}
                         alt={selectedImage.alt}
                         fill
-                        className={
-                          project.imageFit === "contain"
-                            ? "object-contain p-4"
-                            : "object-cover"
-                        }
+                        // Always contain here: the point of the detail view is
+                        // seeing the whole screen, not a cropped fragment of it.
+                        className="object-contain p-4"
                         sizes="(max-width: 1024px) 100vw, 55vw"
                       />
                     </button>
@@ -171,7 +175,7 @@ export default function ProjectModal({
                 ) : null}
               </div>
 
-              <div className="flex flex-col gap-7 bg-[#fffaf2] p-6 text-[#171612] dark:bg-[#191b18] dark:text-[#f4eee3] sm:p-8">
+              <div className="flex min-w-0 flex-col gap-7 bg-[#fffaf2] p-6 text-[#171612] dark:bg-[#191b18] dark:text-[#f4eee3] sm:p-8">
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="rounded-full bg-[#171612] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#fffaf2] dark:bg-[#fffaf2] dark:text-[#171916]">
                     {project.role}

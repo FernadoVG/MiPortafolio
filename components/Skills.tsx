@@ -3,6 +3,7 @@
 import React from "react";
 import SectionHeading from "./section-heading";
 import { skillGroups, siteSections } from "@/lib/data";
+import { SKILL_ICONS } from "./SkillIcons";
 import { useSectionInView } from "@/lib/hooks";
 import { motion } from "framer-motion";
 
@@ -40,14 +41,24 @@ export default function Skills() {
               {group.description}
             </p>
             <ul className="mt-6 flex flex-wrap gap-2.5">
-              {group.items.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-full bg-[var(--card-strong)] px-4 py-2 text-sm font-semibold text-[var(--foreground)]"
-                >
-                  {item}
-                </li>
-              ))}
+              {group.items.map((item) => {
+                const Icon = SKILL_ICONS[item];
+
+                return (
+                  <li
+                    key={item}
+                    className="inline-flex items-center gap-2 rounded-full bg-[var(--card-strong)] px-4 py-2 text-sm font-semibold text-[var(--foreground)]"
+                  >
+                    {Icon ? (
+                      <Icon
+                        aria-hidden
+                        className="h-4 w-4 shrink-0 text-[var(--accent)]"
+                      />
+                    ) : null}
+                    {item}
+                  </li>
+                );
+              })}
             </ul>
           </motion.article>
         ))}
