@@ -82,12 +82,12 @@ export default function ProjectModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.98 }}
             transition={{ duration: 0.22 }}
-            className="relative mx-auto flex h-full w-full max-w-6xl flex-col overflow-hidden rounded-[2.2rem] border border-[rgba(39,35,29,0.12)] bg-[#fffaf2] text-[#171612] shadow-[0_24px_80px_rgba(18,16,12,0.26)] dark:border-[rgba(255,247,234,0.12)] dark:bg-[#191b18] dark:text-[#f4eee3]"
+            className="relative mx-auto flex h-full w-full max-w-6xl flex-col overflow-hidden rounded-[1.6rem] border border-[var(--line)] bg-[var(--card-strong)] text-[var(--foreground)] shadow-[0_24px_80px_rgba(18,16,12,0.26)] "
           >
-            <div className="flex items-center justify-between border-b border-[rgba(39,35,29,0.12)] bg-[#fffaf2] px-5 py-4 dark:border-[rgba(255,247,234,0.12)] dark:bg-[#191b18] sm:px-7">
+            <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--card-strong)] px-5 py-4 sm:px-7">
               <div>
                 <p className="section-kicker">{project.eyebrow}</p>
-                <h3 className="editorial-title mt-2 text-2xl font-bold tracking-[-0.05em] text-[#171612] dark:text-[#f4eee3] sm:text-3xl">
+                <h3 className="serif mt-2 text-3xl text-[var(--foreground)] sm:text-4xl">
                   {project.title}
                 </h3>
               </div>
@@ -95,7 +95,7 @@ export default function ProjectModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[rgba(39,35,29,0.12)] bg-[#fffaf2] text-[#171612] hover:scale-[1.03] hover:bg-[var(--accent-soft)] dark:border-[rgba(255,247,234,0.12)] dark:bg-[#20231e] dark:text-[#f4eee3]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--card-strong)] text-[var(--foreground)] hover:scale-[1.03] hover:bg-[var(--accent-soft)] "
               >
                 <FiX className="h-5 w-5" />
               </button>
@@ -108,7 +108,7 @@ export default function ProjectModal({
               {/* No min-height here on purpose: the inner preview already claims
                   19rem, so repeating it left the thumbnail strip with zero room
                   and it spilled over the text column on mobile. */}
-              <div className="flex min-w-0 flex-col border-b border-[rgba(39,35,29,0.12)] bg-[linear-gradient(180deg,rgba(57,77,217,0.18),rgba(0,183,126,0.12))] dark:border-[rgba(255,247,234,0.12)] lg:min-h-full lg:border-b-0 lg:border-r">
+              <div className="flex min-w-0 flex-col border-b border-[var(--line)] bg-[var(--background-2)] lg:min-h-full lg:border-b-0 lg:border-r">
                 <div className="relative min-h-[19rem] flex-1">
                   {selectedImage ? (
                     <button
@@ -131,12 +131,12 @@ export default function ProjectModal({
                 </div>
 
                 {gallery.length > 1 ? (
-                  <div className="border-t border-[rgba(39,35,29,0.12)] bg-[rgba(255,250,242,0.78)] p-4 dark:border-[rgba(255,247,234,0.12)] dark:bg-[rgba(25,27,24,0.92)]">
+                  <div className="border-t border-[var(--line)] bg-[var(--card-strong)] p-4 ">
                     <div className="mb-3 flex items-center justify-between gap-3">
-                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#5f594f] dark:text-[#d9d0c3]">
+                      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted-strong)] ">
                         Project gallery
                       </p>
-                      <p className="text-xs text-[#7a746b] dark:text-[#b9b0a3]">
+                      <p className="text-xs text-[var(--muted)] ">
                         {selectedImageIndex + 1} / {gallery.length}
                       </p>
                     </div>
@@ -156,7 +156,7 @@ export default function ProjectModal({
                             className={`relative h-20 w-28 shrink-0 overflow-hidden rounded-[1rem] border ${
                               isActive
                                 ? "border-[#171612] ring-2 ring-[#171612]/15 dark:border-[#fffaf2] dark:ring-[#fffaf2]/15"
-                                : "border-[rgba(39,35,29,0.12)] dark:border-[rgba(255,247,234,0.12)]"
+                                : "border-[var(--line)] "
                             }`}
                             aria-label={`View image ${index + 1} of ${project.title}`}
                           >
@@ -175,12 +175,12 @@ export default function ProjectModal({
                 ) : null}
               </div>
 
-              <div className="flex min-w-0 flex-col gap-7 bg-[#fffaf2] p-6 text-[#171612] dark:bg-[#191b18] dark:text-[#f4eee3] sm:p-8">
+              <div className="flex min-w-0 flex-col gap-7 bg-[var(--card-strong)] p-6 text-[var(--foreground)] sm:p-8">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="rounded-full bg-[#171612] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#fffaf2] dark:bg-[#fffaf2] dark:text-[#171916]">
+                  <span className="rounded-full bg-[var(--foreground)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--background)]">
                     {project.role}
                   </span>
-                  <span className="rounded-full border border-[rgba(39,35,29,0.12)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#5f594f] dark:border-[rgba(255,247,234,0.12)] dark:text-[#d9d0c3]">
+                  <span className="rounded-full border border-[var(--line)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-strong)] ">
                     Detailed case study
                   </span>
 
@@ -203,24 +203,24 @@ export default function ProjectModal({
                   })}
                 </div>
 
-                <p className="text-lg leading-8 text-[#171612] dark:text-[#f4eee3]">
+                <p className="text-lg leading-8 text-[var(--foreground)] ">
                   {project.spotlight}
                 </p>
 
-                <div className="rounded-[1.6rem] border border-[rgba(39,35,29,0.12)] bg-[rgba(255,255,255,0.78)] p-5 dark:border-[rgba(255,247,234,0.12)] dark:bg-[rgba(255,255,255,0.03)]">
-                  <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#171612] dark:text-[#f4eee3]">
+                <div className="rounded-[1.6rem] border border-[var(--line)] bg-[var(--card)] p-5 ">
+                  <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--foreground)] ">
                     Overview
                   </p>
-                  <p className="mt-3 text-base leading-7 text-[#5f594f] dark:text-[#b9b0a3]">
+                  <p className="mt-3 text-base leading-7 text-[var(--muted-strong)] ">
                     {project.overview}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#171612] dark:text-[#f4eee3]">
+                  <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--foreground)] ">
                     What I worked on
                   </p>
-                  <ul className="mt-4 space-y-3 text-base leading-7 text-[#5f594f] dark:text-[#b9b0a3]">
+                  <ul className="mt-4 space-y-3 text-base leading-7 text-[var(--muted-strong)] ">
                     {project.contributions.map((item) => (
                       <li key={item} className="flex gap-3">
                         <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--accent)]" />
@@ -231,10 +231,10 @@ export default function ProjectModal({
                 </div>
 
                 <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#171612] dark:text-[#f4eee3]">
+                  <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--foreground)] ">
                     Outcomes and value
                   </p>
-                  <ul className="mt-4 space-y-3 text-base leading-7 text-[#5f594f] dark:text-[#b9b0a3]">
+                  <ul className="mt-4 space-y-3 text-base leading-7 text-[var(--muted-strong)] ">
                     {project.outcomes.map((item) => (
                       <li key={item} className="flex gap-3">
                         <FiArrowUpRight className="mt-1.5 h-4 w-4 shrink-0 text-[var(--olive)]" />
@@ -245,14 +245,14 @@ export default function ProjectModal({
                 </div>
 
                 <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#171612] dark:text-[#f4eee3]">
+                  <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--foreground)] ">
                     Stack
                   </p>
                   <ul className="mt-4 flex flex-wrap gap-2.5">
                     {project.stack.map((tag) => (
                       <li
                         key={tag}
-                        className="rounded-full border border-[rgba(39,35,29,0.12)] bg-[#fffaf2] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#5f594f] dark:border-[rgba(255,247,234,0.12)] dark:bg-[#20231e] dark:text-[#d9d0c3]"
+                        className="rounded-full border border-[var(--line)] bg-[var(--card-strong)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted-strong)] "
                       >
                         {tag}
                       </li>

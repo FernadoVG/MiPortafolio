@@ -2,10 +2,14 @@ import "server-only";
 
 import {
   blogPostsData,
+  brandsData,
+  capabilities,
   certificatesData,
   experiencesData,
   introStats,
+  knowledgeAreas,
   links,
+  milestonesData,
   profilePillars,
   projectsData,
   siteSections,
@@ -31,7 +35,21 @@ const TOKEN_SYNONYMS: Record<string, string[]> = {
   certificates: ["certificados", "constancias", "awards", "premios", "courses", "cursos"],
   blog: ["ideas", "posts", "publicaciones", "comentarios", "reflexiones"],
   education: ["educacion", "educación", "estudios", "university", "universidad"],
-  degree: ["bachiller", "grado", "titulo", "título", "pucp", "graduated", "graduado"],
+  degree: [
+    "bachiller",
+    "grado",
+    "titulo",
+    "título",
+    "titulado",
+    "pucp",
+    "graduated",
+    "graduado",
+    "ingeniero",
+    "engineer",
+    "licensed",
+    "diploma",
+  ],
+  milestones: ["logros", "achievements", "recognitions", "reconocimientos", "proud", "orgulloso", "hitos"],
   thesis: ["tesis", "tesista", "xpostem", "asistente", "assistant", "chatbot"],
   focus: ["enfoque", "current", "actual", "priorities", "prioridades"],
   cybersecurity: [
@@ -43,6 +61,7 @@ const TOKEN_SYNONYMS: Record<string, string[]> = {
     "beyondtrust",
     "proofpoint",
     "netskope",
+    "trellix",
     "firewall",
     "architectures",
     "arquitecturas",
@@ -51,7 +70,7 @@ const TOKEN_SYNONYMS: Record<string, string[]> = {
   website: ["site", "sitio", "web", "page", "pagina", "página", "section", "seccion", "sección"],
   contact: ["contacto", "email", "correo", "linkedin", "github"],
   startup: ["emprendimiento", "founder", "ucrapool", "ucarpool"],
-  ai: ["artificial", "inteligencia"],
+  ai: ["artificial", "inteligencia", "claude", "chatgpt", "codex", "llm", "anthropic", "openai"],
   automation: ["automatizacion", "automatización"],
   presales: ["pre-sales", "preventa", "technical", "consulting", "consultoria", "consultoría"],
   cv: ["resume", "curriculum", "currículum", "hoja", "vida"],
@@ -142,6 +161,16 @@ function expandTokens(tokens: string[]) {
   return [...expanded];
 }
 
+// Headings mark italic words with *asterisks*; the chatbot only needs the words.
+function stripEmphasis(value: string) {
+  return value.replace(/\*/g, "");
+}
+
+// Experience points may carry <b> highlights for the page.
+function stripTags(value: string) {
+  return value.replace(/<[^>]+>/g, "");
+}
+
 function makeChunk(
   id: string,
   title: string,
@@ -190,7 +219,7 @@ async function buildKnowledgeBase() {
   chunks.push(
     makeChunk("identity", "Fernando overview", "about", [
       "Category/Categoria: About / Sobre Fernando",
-      "Fernando Vergara is a computer engineer based in Peru.",
+      "Fernando Vergara is a Computer Engineer (professional title, Ingeniero Informatico, PUCP, 2026) based in Peru.",
       "Fernando works in technical presales with a focus on AI, automation, enterprise demos, and digital product execution.",
       "He also leads startup, partnerships, events, and product-oriented initiatives.",
       "Contact/Contacto: fer.vergaraguzman@gmail.com, LinkedIn: fernando-abel-vergara-guzman, GitHub: FernadoVG.",
@@ -224,8 +253,18 @@ async function buildKnowledgeBase() {
   );
 
   // Everything the visitor can actually read on the page, section by section.
-  const { home, about, projects, certificates, skills, experience, contact, footer } =
-    siteSections;
+  const {
+    home,
+    about,
+    brands,
+    projects,
+    certificates,
+    skills,
+    experience,
+    milestones,
+    contact,
+    footer,
+  } = siteSections;
 
   chunks.push(
     makeChunk("site-navigation", "Portfolio sections", "website", [
@@ -238,9 +277,9 @@ async function buildKnowledgeBase() {
   chunks.push(
     makeChunk("site-home", "Home section", "website", [
       "Category/Categoria: Website home / Seccion de inicio",
-      `Kicker: ${home.kicker}`,
-      `Badges/Etiquetas: ${home.badges.join(", ")}`,
-      `Headline/Titular: ${home.headline.map((segment) => segment.text).join("")}`,
+      ...home.navMeta.map((meta) => `${meta.label}: ${meta.value}`),
+      `Headline/Titular: ${stripEmphasis(home.titleLines.join(" "))}`,
+      `Description/Descripcion: ${home.description}`,
       `Intro/Introduccion: ${home.intro}`,
     ], ["home", "inicio", "headline", "intro", "website", "portfolio"]),
   );
@@ -266,7 +305,7 @@ async function buildKnowledgeBase() {
   chunks.push(
     makeChunk("site-about", "About section", "website", [
       "Category/Categoria: Website about / Seccion sobre mi",
-      `Heading/Titulo: ${about.heading}`,
+      `Statement/Declaracion: ${stripEmphasis(about.statement)}`,
       ...about.paragraphs,
     ], ["about", "sobre", "profile", "perfil", "website", "consultant", "builder"]),
   );
@@ -274,7 +313,7 @@ async function buildKnowledgeBase() {
   chunks.push(
     makeChunk("site-projects", "Projects section intro", "website", [
       "Category/Categoria: Website projects / Seccion de proyectos",
-      `Heading/Titulo: ${projects.heading}`,
+      `Heading/Titulo: ${stripEmphasis(projects.heading)}`,
       projects.intro,
       `Projects listed/Proyectos listados: ${projectsData
         .map((project) => project.title)
@@ -285,7 +324,7 @@ async function buildKnowledgeBase() {
   chunks.push(
     makeChunk("site-certificates", "Certificates section intro", "website", [
       "Category/Categoria: Website certificates / Seccion de certificados",
-      `Heading/Titulo: ${certificates.heading}`,
+      `Heading/Titulo: ${stripEmphasis(certificates.heading)}`,
       certificates.intro,
       `Total certificates/Total de certificados: ${certificatesData.length}`,
       `Certificates listed/Certificados listados: ${certificatesData
@@ -297,27 +336,45 @@ async function buildKnowledgeBase() {
   chunks.push(
     makeChunk("site-skills", "Skills section intro", "website", [
       "Category/Categoria: Website skills / Seccion de habilidades",
-      `Heading/Titulo: ${skills.heading}`,
+      `Heading/Titulo: ${stripEmphasis(skills.heading)}`,
       skills.intro,
-      `Groups/Grupos: ${skillGroups.map((group) => group.title).join(", ")}`,
+      `Skills/Habilidades: ${capabilities.join("; ")}`,
+      `Knowledge/Conocimientos: ${knowledgeAreas.join("; ")}`,
+      `Tool groups/Grupos de herramientas: ${skillGroups.map((group) => group.title).join(", ")}`,
     ], ["skills", "habilidades", "capabilities", "stack", "website"]),
   );
 
   chunks.push(
     makeChunk("site-experience", "Experience section intro", "website", [
       "Category/Categoria: Website experience / Seccion de experiencia",
-      `Heading/Titulo: ${experience.heading}`,
+      `Heading/Titulo: ${stripEmphasis(experience.heading)}`,
       experience.intro,
       `Roles listed/Roles listados: ${experiencesData
-        .map((item) => `${item.title} (${item.location}, ${item.date})`)
+        .flatMap((item) => item.roles.map((role) => `${role.title} at ${item.org} (${role.date})`))
         .join("; ")}`,
     ], ["experience", "experiencia", "career", "trayectoria", "website"]),
   );
 
   chunks.push(
+    makeChunk("site-milestones", "Milestones and recognitions", "website", [
+      "Category/Categoria: Website milestones / Logros y reconocimientos",
+      `Heading/Titulo: ${stripEmphasis(milestones.heading)}`,
+      ...milestonesData.map((item) => `${item.year}: ${item.title} ${item.detail}`),
+    ], ["milestones", "logros", "awards", "premios", "recognitions", "proud", "title", "titulo"]),
+  );
+
+  chunks.push(
+    makeChunk("site-brands", "Companies and products in the hero carousel", "website", [
+      "Category/Categoria: Website brands / Empresas y productos",
+      `Kicker: ${brands.kicker}`,
+      ...brandsData.map((brand) => `${brand.name}: ${brand.role} (${brand.tag})`),
+    ], ["companies", "empresas", "brands", "marcas", "carousel", "logos"]),
+  );
+
+  chunks.push(
     makeChunk("site-contact", "Contact section", "website", [
       "Category/Categoria: Website contact / Seccion de contacto",
-      `Heading/Titulo: ${contact.heading}`,
+      `Heading/Titulo: ${stripEmphasis(contact.heading)}`,
       contact.intro,
       `Email/Correo: ${contact.email}`,
       `LinkedIn: ${contact.linkedin}`,
@@ -457,13 +514,20 @@ async function buildKnowledgeBase() {
 
   experiencesData.forEach((experience, index) => {
     chunks.push(
-      makeChunk(`experience-${index + 1}`, experience.title, "experience", [
+      makeChunk(`experience-${index + 1}`, experience.org, "experience", [
         `Category/Categoria: Experience / Experiencia`,
-        `Title/Titulo: ${experience.title}`,
-        `Location/Ubicacion: ${experience.location}`,
-        `Date/Fecha: ${experience.date}`,
-        `Description/Descripcion: ${experience.description}`,
-      ], ["experience", "experiencia", "career", experience.title, experience.location]),
+        `Company/Empresa: ${experience.org} (${experience.location})`,
+        `About the company/Sobre la empresa: ${experience.about}`,
+        `Roles: ${experience.roles.map((role) => `${role.title}, ${role.date}`).join("; ")}`,
+        `Highlights/Logros: ${experience.points.map(stripTags).join(" ")}`,
+        `Tags: ${experience.tags.join(", ")}`,
+      ], [
+        "experience",
+        "experiencia",
+        "career",
+        experience.org,
+        ...experience.roles.map((role) => role.title),
+      ]),
     );
   });
 

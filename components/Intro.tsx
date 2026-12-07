@@ -2,166 +2,120 @@
 
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { motion } from "framer-motion";
-import { BsArrowRight, BsLinkedin } from "react-icons/bs";
-import { FaGithubSquare } from "react-icons/fa";
-import { HiDownload } from "react-icons/hi";
-import { introStats, siteSections } from "@/lib/data";
+import { motion, useReducedMotion } from "framer-motion";
+import { links, siteSections } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
+import { useActiveSectionContext } from "@/context/active-section-context";
+import { HERO_COPY, HERO_PORTRAIT } from "@/lib/intro";
+import BrandRing from "./BrandRing";
+import { Emphasis } from "./section-heading";
 
-const TONE_CLASS = {
-  default: "",
-  accent: "text-[var(--accent)]",
-  olive: "text-[var(--olive)]",
-} as const;
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function Intro() {
   const { ref } = useSectionInView("Home", 0.45);
-  const { kicker, badges, headline, intro, currentFocus } = siteSections.home;
+  const { setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
+  const reduceMotion = useReducedMotion();
+  const { name, navMeta, titleLines, description, portrait } = siteSections.home;
+  const { email } = siteSections.contact;
+  // With reduced motion everything is already in place, no choreography.
+  const at = (seconds: number) => (reduceMotion ? 0 : seconds);
 
   return (
-    <section
-      id="home"
-      ref={ref}
-      className="relative scroll-mt-28 pb-18 pt-10 sm:pb-24 sm:pt-16"
-    >
-      <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
-        <motion.div
-          initial={{ opacity: 0, y: 42 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="space-y-7"
-        >
-          <p className="section-kicker">{kicker}</p>
-
-          <div className="space-y-5">
-            <div className="flex flex-wrap gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
-              {badges.map((badge) => (
-                <span
-                  key={badge}
-                  className="rounded-full border border-[var(--line)] px-4 py-2"
-                >
-                  {badge}
-                </span>
+    <section id="home" ref={ref} className="hero">
+      <nav className="absolute inset-x-0 top-0 z-10 grid grid-cols-[1fr_auto] items-start gap-6 px-[var(--gutter)] py-[22px] text-[13px] lg:grid-cols-[1.2fr_1fr_1fr_0.8fr_auto]">
+        {[
+          <a key="logo" href="#home" className="serif text-[28px] leading-none">
+            {name}
+          </a>,
+          ...navMeta.map((meta) => (
+            <div key={meta.label} className="hidden flex-col gap-0.5 leading-[1.3] lg:flex">
+              <span className="text-[var(--muted)]">{meta.label}</span>
+              <span>{meta.value}</span>
+            </div>
+          )),
+          <ul key="links" className="hidden flex-col gap-[3px] lg:flex">
+            {links
+              .filter((link) => link.name !== "Home")
+              .map((link) => (
+                <li key={link.hash}>
+                  <a
+                    href={link.hash}
+                    className="link-underline"
+                    onClick={() => {
+                      setActiveSection(link.name);
+                      setTimeOfLastClick(Date.now());
+                    }}
+                  >
+                    {link.name}
+                  </a>
+                </li>
               ))}
-            </div>
+          </ul>,
+          <a key="cta" href={`mailto:${email}`} className="btn-pill">
+            <span className="btn-dot">→</span>Send me an email
+          </a>,
+        ].map((child, i) => (
+          <motion.div
+            key={i}
+            initial={{ y: -16, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: at(HERO_COPY + 0.2 + i * 0.06), duration: 1, ease: EASE }}
+            className={i > 0 && i < navMeta.length + 2 ? "hidden lg:block" : ""}
+          >
+            {child}
+          </motion.div>
+        ))}
+      </nav>
 
-            <h1 className="editorial-title max-w-4xl text-5xl font-bold leading-[0.94] tracking-[-0.07em] sm:text-6xl lg:text-7xl">
-              {headline.map((segment) => (
-                <span key={segment.text} className={TONE_CLASS[segment.tone]}>
-                  {segment.text}
-                </span>
-              ))}
-            </h1>
+      <BrandRing />
 
-            <p className="max-w-2xl text-lg leading-8 text-[var(--muted)] sm:text-xl">
-              {intro}
-            </p>
-          </div>
+      {/* The portrait sits in front of the carousel, so cards pass behind it. */}
+      <motion.div
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] mx-auto aspect-[2/3] h-[70vh] lg:h-[88vh]"
+        initial={{ opacity: 0, scale: 1.08, filter: "blur(12px) brightness(0.4)" }}
+        animate={{ opacity: 1, scale: 1, filter: "blur(0px) brightness(1)" }}
+        transition={{ delay: at(HERO_PORTRAIT), duration: 2.2, ease: [0.33, 1, 0.68, 1] }}
+      >
+        <Image
+          src={portrait.src}
+          alt={`Portrait of ${name}`}
+          fill
+          priority
+          sizes="(min-width: 1024px) 60vh, 50vh"
+          className={`object-contain object-bottom ${portrait.cutout ? "" : "portrait-masked object-cover object-top"}`}
+        />
+      </motion.div>
+      <div className="hero-fade" />
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <Link
-              href="#projects"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--foreground)] px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-[var(--background)]"
-            >
-              View selected work
-              <BsArrowRight className="text-base" />
-            </Link>
-
-            <a
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--line)] bg-[var(--card-strong)] px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-[var(--foreground)]"
-              href="/CV Fernando.pdf"
-              download
-            >
-              Download CV
-              <HiDownload className="text-base" />
-            </a>
-
-            {/* Kept in their own row so they sit side by side on mobile instead
-                of stacking as two lonely circles under the buttons. */}
-            <div className="flex items-center justify-center gap-3 sm:justify-start">
-              <a
-                className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--card-strong)] text-xl text-[var(--foreground)] hover:scale-105"
-                href={siteSections.contact.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
+      <div className="absolute bottom-[6vh] left-[var(--gutter)] right-[var(--gutter)] z-[5] [text-shadow:0_2px_30px_var(--background)] lg:left-[calc(var(--gutter)+6vw)]">
+        <h1 className="serif text-[clamp(48px,6.4vw,104px)] leading-[0.95] tracking-[-0.01em]">
+          {titleLines.map((line, i) => (
+            <span key={line} className="block overflow-hidden pb-[0.06em]">
+              <motion.span
+                className="inline-block"
+                initial={{ y: "110%" }}
+                animate={{ y: 0 }}
+                transition={{ delay: at(HERO_COPY + i * 0.1), duration: 1.4, ease: EASE }}
               >
-                <BsLinkedin />
-              </a>
-
-              <a
-                className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--card-strong)] text-2xl text-[var(--foreground)] hover:scale-105"
-                href={siteSections.contact.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub profile"
-              >
-                <FaGithubSquare />
-              </a>
-            </div>
-          </div>
-
-          <div className="grid gap-3 pt-2 sm:grid-cols-3">
-            {introStats.map((stat) => (
-              <div
-                key={stat.label}
-                className="surface-card rounded-[1.75rem] p-5"
-              >
-                <p className="editorial-title text-3xl font-bold text-[var(--foreground)]">
-                  {stat.value}
-                </p>
-                <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-
+                <Emphasis text={line} />
+              </motion.span>
+            </span>
+          ))}
+        </h1>
         <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.08 }}
-          className="relative"
+          className="mt-[26px] flex flex-wrap items-center gap-7"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: at(HERO_COPY + 0.4), duration: 1.2 }}
         >
-          <div className="grain surface-card relative overflow-hidden rounded-[2rem] p-5 sm:p-7">
-            <div className="grid gap-5 sm:grid-cols-[1.05fr_0.95fr]">
-              <div className="relative min-h-[21rem] overflow-hidden rounded-[1.6rem] bg-[linear-gradient(180deg,rgba(47,79,69,0.2),rgba(217,93,57,0.08))]">
-                <Image
-                  src="/foto-fer.jpg"
-                  alt="Fernando portrait"
-                  fill
-                  sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw"
-                  priority
-                  className="object-cover object-top"
-                />
-              </div>
-
-              <div className="flex flex-col justify-between gap-4 rounded-[1.6rem] border border-[var(--line)] bg-[rgba(255,255,255,0.35)] p-5 dark:bg-[rgba(255,255,255,0.03)]">
-                <div>
-                  <p className="section-kicker">{currentFocus.kicker}</p>
-                  <p className="mt-3 text-xl font-semibold leading-8">
-                    {currentFocus.statement}
-                  </p>
-                </div>
-
-                <div className="space-y-3 border-t border-[var(--line)] pt-4">
-                  {currentFocus.highlights.map((highlight) => (
-                    <div
-                      key={highlight.label}
-                      className="flex items-center justify-between gap-3 text-sm text-[var(--muted)]"
-                    >
-                      <span>{highlight.label}</span>
-                      <span className="font-semibold text-[var(--foreground)]">
-                        {highlight.value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+          <a href="#projects" className="btn-pill btn-pill--light">
+            <span className="btn-dot">↓</span>Explore my portfolio
+          </a>
+          <a href="/CV Fernando.pdf" download className="btn-pill bg-[var(--background)]/40 backdrop-blur-sm">
+            <span className="btn-dot">↓</span>Download CV
+          </a>
+          <p className="max-w-[320px] text-[13px] leading-normal text-[var(--muted-strong)]">{description}</p>
         </motion.div>
       </div>
     </section>

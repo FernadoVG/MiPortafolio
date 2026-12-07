@@ -106,19 +106,19 @@ export default function PortfolioChatbot() {
             initial={{ opacity: 0, y: 20, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.96 }}
-            className="fixed bottom-22 right-5 z-[60] w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-[2rem] border border-[rgba(39,35,29,0.12)] bg-[#fffaf2] text-[#171612] shadow-[0_28px_80px_rgba(20,16,11,0.22)] backdrop-blur-xl dark:border-[rgba(255,247,234,0.12)] dark:bg-[rgba(23,25,22,0.96)] dark:text-[#f4eee3]"
+            className="fixed bottom-22 right-5 z-[60] w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-[2rem] border border-[var(--line)] bg-[var(--card-strong)] text-[var(--foreground)] shadow-[0_28px_80px_rgba(20,16,11,0.22)] backdrop-blur-xl "
           >
-            <div className="flex items-center justify-between border-b border-[rgba(39,35,29,0.12)] bg-[#fffaf2] px-5 py-4 dark:border-[rgba(255,247,234,0.12)] dark:bg-[rgba(23,25,22,0.96)]">
+            <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--card-strong)] px-5 py-4 ">
               <div>
                 <p className="section-kicker">Portfolio assistant</p>
-                <p className="mt-2 text-sm leading-6 text-[#5f594f] dark:text-[var(--muted)]">
+                <p className="mt-2 text-sm leading-6 text-[var(--muted-strong)] ">
                   Ask about Fernando in English or Spanish.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(39,35,29,0.12)] bg-[#fffaf2] text-[#171612] dark:border-[rgba(255,247,234,0.12)] dark:bg-[var(--card-strong)] dark:text-[var(--foreground)]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--card-strong)] text-[var(--foreground)] "
                 aria-label="Close chat"
               >
                 <FiX className="h-4 w-4" />
@@ -131,7 +131,7 @@ export default function PortfolioChatbot() {
                   key={message.id}
                   className={`rounded-[1.4rem] px-4 py-3 text-sm leading-7 ${
                     message.role === "assistant"
-                      ? "mr-6 border border-[rgba(39,35,29,0.12)] bg-[#fffaf2] text-[#171612] dark:border-[var(--line)] dark:bg-[var(--card-strong)] dark:text-[var(--foreground)]"
+                      ? "mr-6 border border-[var(--line)] bg-[var(--card-strong)] text-[var(--foreground)] "
                       : "ml-6 bg-[#171612] text-[#fffaf2] dark:bg-[var(--foreground)] dark:text-[var(--background)]"
                   }`}
                 >
@@ -140,7 +140,7 @@ export default function PortfolioChatbot() {
               ))}
 
               {isLoading ? (
-                <div className="mr-6 rounded-[1.4rem] border border-[rgba(39,35,29,0.12)] bg-[#fffaf2] px-4 py-3 text-sm text-[#5f594f] dark:border-[var(--line)] dark:bg-[var(--card-strong)] dark:text-[var(--muted)]">
+                <div className="mr-6 rounded-[1.4rem] border border-[var(--line)] bg-[var(--card-strong)] px-4 py-3 text-sm text-[var(--muted-strong)] ">
                   Thinking...
                 </div>
               ) : null}
@@ -152,7 +152,7 @@ export default function PortfolioChatbot() {
                       key={prompt}
                       type="button"
                       onClick={() => sendMessage(prompt)}
-                      className="rounded-full border border-[rgba(39,35,29,0.12)] bg-[#fffaf2] px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#5f594f] hover:bg-[var(--accent-soft)] hover:text-[#171612] dark:border-[var(--line)] dark:bg-transparent dark:text-[var(--muted)] dark:hover:text-[var(--foreground)]"
+                      className="rounded-full border border-[var(--line)] bg-[var(--card-strong)] px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted-strong)] hover:bg-[var(--accent-soft)] hover:text-[var(--foreground)] dark:bg-transparent dark:hover:text-[var(--foreground)]"
                     >
                       {prompt}
                     </button>
@@ -161,14 +161,14 @@ export default function PortfolioChatbot() {
               ) : null}
 
               {error ? (
-                <div className="rounded-[1.4rem] border border-[rgba(176,52,52,0.25)] bg-[rgba(176,52,52,0.08)] px-4 py-3 text-sm leading-6 text-[#5c231c] dark:text-[var(--foreground)]">
+                <div className="rounded-[1.4rem] border border-[rgba(176,52,52,0.25)] bg-[rgba(176,52,52,0.08)] px-4 py-3 text-sm leading-6 text-[#5c231c] ">
                   {error}
                 </div>
               ) : null}
             </div>
 
             <form
-              className="border-t border-[rgba(39,35,29,0.12)] bg-[#fffaf2] p-4 dark:border-[var(--line)] dark:bg-[rgba(23,25,22,0.96)]"
+              className="border-t border-[var(--line)] bg-[var(--card-strong)] p-4 "
               onSubmit={(event) => {
                 event.preventDefault();
                 void sendMessage(input);
@@ -180,7 +180,7 @@ export default function PortfolioChatbot() {
                   onChange={(event) => setInput(event.target.value)}
                   rows={3}
                   placeholder="Ask about Fernando, his projects, CV, or experience..."
-                  className="min-h-[5.5rem] flex-1 resize-none rounded-[1.4rem] border border-[rgba(39,35,29,0.12)] bg-[#fffaf2] px-4 py-3 text-sm leading-6 text-[#171612] outline-none placeholder:text-[#7a746b] dark:border-[var(--line)] dark:bg-[var(--card-strong)] dark:text-[var(--foreground)] dark:placeholder:text-[var(--muted)]"
+                  className="min-h-[5.5rem] flex-1 resize-none rounded-[1.4rem] border border-[var(--line)] bg-[var(--card-strong)] px-4 py-3 text-sm leading-6 text-[var(--foreground)] outline-none placeholder:text-[var(--muted)] "
                 />
                 <button
                   type="submit"
@@ -215,7 +215,7 @@ export default function PortfolioChatbot() {
         <span className="flex items-center gap-2.5 rounded-full bg-[#171612] py-1.5 pl-1.5 pr-3 text-[#fffaf2] sm:gap-3 sm:pr-5">
           <span className="relative shrink-0">
             <Image
-              src="/foto-fer.jpg"
+              src="/fernando-avatar.jpg"
               alt=""
               width={40}
               height={40}

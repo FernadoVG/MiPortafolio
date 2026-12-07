@@ -1,6 +1,7 @@
 import type { IconType } from "react-icons";
 import {
   SiAnthropic,
+  SiClaude,
   SiBootstrap,
   SiCplusplus,
   SiFramer,
@@ -13,6 +14,7 @@ import {
   SiNextdotjs,
   SiNodedotjs,
   SiOpenapiinitiative,
+  SiOpenai,
   SiOracle,
   SiPaloaltonetworks,
   SiPostgresql,
@@ -28,6 +30,7 @@ import {
   FiBarChart2,
   FiCloud,
   FiCpu,
+  FiCrosshair,
   FiDatabase,
   FiLayers,
   FiLock,
@@ -65,6 +68,10 @@ export const SKILL_ICONS: Record<string, IconType> = {
   Oracle: SiOracle,
   SingleStore: SiSinglestore,
 
+  Claude: SiClaude,
+  "Claude Code": SiClaude,
+  ChatGPT: SiOpenai,
+  Codex: SiOpenai,
   "LLM API integration": FiCpu,
   MCP: SiAnthropic,
   "IBM watsonx": FiLayers,
@@ -76,6 +83,7 @@ export const SKILL_ICONS: Record<string, IconType> = {
   BeyondTrust: FiLock,
   Proofpoint: FiMail,
   Netskope: FiCloud,
+  Trellix: FiCrosshair,
   Guardium: FiDatabase,
   "Security architecture": FiShield,
 

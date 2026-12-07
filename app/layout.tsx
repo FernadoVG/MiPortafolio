@@ -1,7 +1,8 @@
 import Header from "@/components/Header";
 import PortfolioChatbot from "@/components/PortfolioChatbot";
+import Preloader from "@/components/Preloader";
 import type { Metadata } from "next";
-import { Manrope, Syne } from "next/font/google";
+import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import ThemeContextProvider from "@/context/theme-context";
@@ -9,20 +10,28 @@ import ThemeSwitch from "@/components/ThemeSwitch";
 import { Toaster } from "react-hot-toast";
 import ActiveSectionContextProvider from "@/context/active-section-context";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const serif = Instrument_Serif({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+const sans = Inter({
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const syne = Syne({
-  variable: "--font-syne",
+const mono = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
-  title: "Fernando Vergara | AI, Automation & Digital Products",
+  title: "Fernando Vergara | Computer Engineer · AI, Cybersecurity & Products",
   description:
-    "Portfolio of Fernando Vergara, computer engineer focused on AI, automation, technical consulting, and digital product execution.",
+    "Portfolio of Fernando Vergara, Computer Engineer (PUCP) working on AI, cybersecurity architectures, automation, technical presales and digital products.",
 };
 
 export default function RootLayout({
@@ -42,13 +51,12 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${manrope.variable} ${syne.variable} min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased`}
+        className={`${serif.variable} ${sans.variable} ${mono.variable} min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased`}
       >
         <ThemeContextProvider>
           <ActiveSectionContextProvider>
+            <Preloader />
             <div className="site-shell">
-              <div className="site-glow site-glow-left" />
-              <div className="site-glow site-glow-right" />
               <Header />
               {children}
               <Footer />

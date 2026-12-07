@@ -5,7 +5,7 @@ Contact: fer.vergaraguzman@gmail.com | (+51) 942 346 590 | LinkedIn | GitHub | P
 Availability: UTC-5 | Open to 100% remote roles | Daily working English
 
 PROFILE
-Computer engineer who builds and ships products, with 3+ years of enterprise experience in AI, automation and cybersecurity.
+Computer Engineer (professional title, PUCP, 2026) who builds and ships products, with 3+ years of enterprise experience in AI, automation and cybersecurity.
 Co-founded Ucarpool and led its engineering as CTO, growing it to 1,400 users in three weeks.
 On the enterprise side, designs solution architectures and runs the demos and POCs that close technical evaluations for banks, government agencies and more than 20 partners.
 Works daily in TypeScript, React, Next.js, Node.js and Python, and has automated internal processes and connected systems through APIs in every role held.
@@ -85,6 +85,7 @@ Tooling: Git/GitHub, Vite, ESLint, Prettier.
 Enterprise platforms: IBM Instana, API Connect, webMethods, Power BI.
 
 EDUCATION
+Pontificia Universidad Catolica del Peru (PUCP) - Professional title: Computer Engineer (Ingeniero Informatico), earned through the thesis modality - approved August 2026, diploma issued September 2026.
 Pontificia Universidad Catolica del Peru (PUCP) - B.S. in Computer Engineering - 2024.
 Abo Akademi University, Finland - Exchange program, Computer Engineering - 2022.
 ICPNA (Peruvian North American Cultural Institute) - Advanced English - 2019.

@@ -1,14 +1,11 @@
-import React from "react";
-import { CgWorkAlt } from "react-icons/cg";
-import { LuGraduationCap } from "react-icons/lu";
-import acredipucp from "@/public/acredipucp.png";
-import acredipucp1 from "@/public/Acredipucp1.png";
-import acredipucp2 from "@/public/Acredipucp2.png";
-import acredipucp3 from "@/public/Acredipucp3.png";
 import ucarpool from "@/public/ucarpool.jpeg";
 import ucarpool1 from "@/public/ucarpool1.png";
 import ucarpool2 from "@/public/ucarpool2.png";
 import ucarpool3 from "@/public/ucarpool3.png";
+import acredipucp from "@/public/acredipucp.png";
+import acredipucp1 from "@/public/Acredipucp1.png";
+import acredipucp2 from "@/public/Acredipucp2.png";
+import acredipucp3 from "@/public/Acredipucp3.png";
 import qarta from "@/public/qarta.png";
 import qarta1 from "@/public/qarta1.jpg";
 import qarta2 from "@/public/qarta2.jpg";
@@ -17,7 +14,16 @@ import qartaWebHero from "@/public/qarta-web-hero.png";
 import qartaWebFunciones from "@/public/qarta-web-funciones.png";
 import qartaWebContacto from "@/public/qarta-web-contacto.png";
 import qartaWebLogo from "@/public/qarta-web-logo.png";
+import sediproLogo from "@/public/logos/sedipro.png";
+import ingramLogo from "@/public/logos/ingram-micro.png";
+import ibmLogo from "@/public/logos/ibm.png";
+import paloAltoLogo from "@/public/logos/palo-alto.png";
+import jumpChileLogo from "@/public/logos/jump-chile.png";
+import pucpLogo from "@/public/logos/pucp.png";
+import aboLogo from "@/public/logos/abo-akademi.png";
+import ucarpoolLogo from "@/public/logos/ucarpool.png";
 
+// Order matches the order the sections appear on the page.
 export const links = [
   {
     name: "Home",
@@ -28,20 +34,20 @@ export const links = [
     hash: "#about",
   },
   {
-    name: "Projects",
-    hash: "#projects",
-  },
-  {
-    name: "Certificates",
-    hash: "#certificates",
-  },
-  {
     name: "Skills",
     hash: "#skills",
   },
   {
+    name: "Projects",
+    hash: "#projects",
+  },
+  {
     name: "Experience",
     hash: "#experience",
+  },
+  {
+    name: "Certificates",
+    hash: "#certificates",
   },
   {
     name: "Contact",
@@ -51,19 +57,24 @@ export const links = [
 
 // Every piece of prose rendered on the page lives here so the components and the
 // chatbot's knowledge base read from the same source.
+// Headings may wrap words in *asterisks*: those render in italic serif.
 export const siteSections = {
   home: {
-    kicker: "AI and automation / technical presales / startup leadership",
-    badges: ["UTC-5", "enterprise perspective + startup perspective"],
-    headline: [
-      { text: "I build products", tone: "default" },
-      { text: " and ship them ", tone: "accent" },
-      { text: "and I sell", tone: "default" },
-      { text: " the technical case ", tone: "olive" },
-      { text: "for them.", tone: "default" },
+    name: "Fernando Vergara",
+    // The two words of the preloader, either side of the slash.
+    monogram: ["FERNANDO", "VERGARA"],
+    navMeta: [
+      { label: "Focus", value: "AI · Cybersecurity · Product" },
+      { label: "Open to remote roles", value: "UTC-5 · Based in Peru" },
     ],
+    titleLines: ["Products, AI", "*&* Cybersecurity"],
+    description:
+      "Computer engineer (PUCP). I design security and AI architectures for enterprises, and I build and ship my own products.",
+    // Swap `src` for a PNG with a transparent background and set `cutout: true`
+    // to get the person standing in front of the carousel without a backdrop.
+    portrait: { src: "/fernando-cutout.png", cutout: true },
     intro:
-      "I'm Fernando, a computer engineer who builds and ships products, with 3+ years of enterprise experience in AI, automation and cybersecurity. I co-founded Ucarpool and led its engineering as CTO. On the enterprise side I design solution architectures and run the demos and POCs that close technical evaluations for banks, government agencies and partners.",
+      "I'm Fernando, a Computer Engineer from PUCP who builds and ships products, with 3+ years of enterprise experience in AI, automation and cybersecurity. I co-founded Ucarpool and led its engineering as CTO. On the enterprise side I design solution architectures and run the demos and POCs that close technical evaluations for banks, government agencies and partners.",
     currentFocus: {
       kicker: "Current focus",
       statement:
@@ -76,51 +87,60 @@ export const siteSections = {
     },
   },
   about: {
-    kicker: "About",
-    heading: "Part consultant. Part builder.",
+    kicker: "About me",
+    statement:
+      "I'm a computer engineer who *builds products* and sells the technical case for them, across enterprise tech, cybersecurity and startups.",
     paragraphs: [
-      "I work in technical presales and I ship products on the side which means I spend my week explaining systems I could also have built.",
-      "That technical side is only part of the story. I've also led university teams, built strategic alliances, coordinated large-scale events, and now drive a startup for university mobility. Experiences in Chile and Finland also gave me a closer look at how innovation teams work in different contexts.",
+      "I work in technical presales and I ship products on the side, which means I spend my week explaining systems I could also have built.",
+      "That technical side is only part of the story. I've also led university teams, built strategic alliances, coordinated large-scale events, and co-founded a startup for university mobility. Experiences in Chile and Finland also gave me a closer look at how innovation teams work in different contexts.",
     ],
+  },
+  brands: {
+    kicker: "Companies, products & places I've worked on",
+  },
+  skills: {
+    kicker: "How I build",
+    heading: "The knowledge, skills and tools I use to bring *ideas to life*",
+    intro:
+      "Grouped around how I actually use them: building interfaces and products, shaping systems, and supporting enterprise solution work.",
   },
   projects: {
     kicker: "Selected work",
-    heading: "Projects with product thinking behind them.",
+    heading: "Things I've *shipped*",
     intro:
       "Not just what I built, but the role I played, the call I pushed for, and the problem each one was actually solving.",
   },
-  certificates: {
-    kicker: "Credentials",
-    heading: "Certificates, awards, and learning milestones.",
-    intro:
-      "Academic degrees, AI and data specializations, engineering work, and leadership constancias, ordered by how much each one shapes the work I do today. Every card previews the original PDF and downloads it with one click.",
-  },
-  skills: {
-    kicker: "Capabilities",
-    heading: "The stack behind the delivery.",
-    intro:
-      "Instead of listing everything as one long cloud, I grouped the tools around how I actually use them: building interfaces, shaping systems, and supporting enterprise solution work.",
-  },
   experience: {
     kicker: "Experience",
-    heading: "A path shaped by enterprise technology.",
+    heading: "Where I've *worked*",
     intro:
       "My career has grown through consulting, support, demos, operations, and product-oriented execution. Each step strengthened the way I connect technical detail with real user and business needs.",
   },
-  contact: {
-    kicker: "Contact",
-    heading: "Let's build something useful.",
+  milestones: {
+    kicker: "Milestones & recognitions",
+    heading: "Some things I'm *proud of*",
+  },
+  certificates: {
+    kicker: "Credentials",
+    heading: "Degrees, certificates & *learning*",
     intro:
-      "If you're exploring AI, automation, enterprise demos, product ideas, or a technically grounded web experience, I'd be happy to connect.",
+      "Academic degrees, AI and data specializations, engineering work, and leadership constancias, ordered by how much each one shapes the work I do today. Open any row to preview the original PDF.",
+  },
+  contact: {
+    kicker: "Contact me",
+    heading: "Let's build something *useful*.",
+    cta: "Send me an email",
+    intro:
+      "If you're exploring AI, automation, cybersecurity, enterprise demos, product ideas, or a technically grounded web experience, I'd be happy to connect.",
     email: "fer.vergaraguzman@gmail.com",
     linkedin: "https://www.linkedin.com/in/fernando-abel-vergara-guzman",
     github: "https://github.com/FernadoVG",
   },
   footer: {
     name: "Fernando Vergara",
-    tagline: "AI, automation, consulting, and digital product execution.",
+    tagline: "AI, cybersecurity, automation and digital product execution.",
     builtWith:
-      "Built with Next.js, TypeScript, Tailwind CSS, Framer Motion, React Email, and a redesigned visual system inspired by editorial portfolio storytelling.",
+      "Built with Next.js, TypeScript, Tailwind CSS and Framer Motion, in an editorial dark design.",
   },
 } as const;
 
@@ -130,6 +150,7 @@ export const introStats = [
   { value: "4", label: "products shipped to production: two on the app stores, one institutional platform and one landing page" },
 ] as const;
 
+// Not rendered on the page anymore; kept so the chatbot can still answer from it.
 export const profilePillars = [
   {
     title: "Cybersecurity, AI, and automation focus",
@@ -143,7 +164,7 @@ export const profilePillars = [
   {
     title: "Builder and researcher",
     items: [
-      "Built a thesis project around a RAG assistant with an admin layer for BI analysis, sentiment signals, recurring topics, and end-user feedback",
+      "Earned my professional title as a Computer Engineer with a thesis on a RAG assistant with an admin layer for BI analysis, sentiment signals, recurring topics, and end-user feedback",
       "Comfortable moving from prototype to product thinking through web apps, automation flows, and solution demos",
       "Able to connect technical implementation with analytics and decision-making instead of treating AI as a one-off feature",
     ],
@@ -153,9 +174,66 @@ export const profilePillars = [
     items: [
       "Led public relations initiatives and strategic alliances for Sedipro PUCP while coordinating a 10-person team",
       "Co-managed events with 80+ in-person attendees and helped run CONEGP 2021, a national virtual event with 700+ registered participants",
-      "Currently leading Ucarpool, which went live as a campus pilot and reached 1,400 registered users in three weeks with an NPS of 46, after recognition in PCI 2024, CAP 2024, and Jump Chile",
+      "Co-founded Ucarpool, which went live as a campus pilot and reached 1,400 registered users in three weeks with an NPS of 46, after recognition in PCI 2024, CAP 2024, and Jump Chile",
     ],
   },
+] as const;
+
+// Cards of the 3D carousel in the hero and the logo marquee.
+// - `to` is the id of the element a click scrolls to.
+// - `image` shows a screenshot on the card; without it the card shows `name`
+//   as a wordmark on a `plate` / `ink` colored plate.
+// - Logos in /public/logos are 800x500 canvases with the logo centered on its own
+//   brand background, so they fill the plate with `cover` and always read centered.
+//   Set `plate` to that background color.
+export type Brand = {
+  id: string;
+  name: string;
+  role: string;
+  tag: string;
+  to: string;
+  plate?: string;
+  ink?: string;
+  image?: typeof ucarpool;
+  fit?: "cover" | "contain";
+};
+
+export const brandsData: Brand[] = [
+  { id: "ingram", name: "Ingram Micro", role: "Pre-Sales Consultant", tag: "World's largest IT distributor", to: "exp-ingram-micro", plate: "#1570ef", image: ingramLogo },
+  { id: "ucarpool", name: "Ucarpool", role: "Co-founder & CTO", tag: "1,400 users in 3 weeks", to: "project-ucarpool", plate: "#6148c8", image: ucarpoolLogo },
+  { id: "ibm", name: "IBM", role: "Data & AI Intern", tag: "Global teams, 5+ countries", to: "exp-ibm", plate: "#ffffff", image: ibmLogo },
+  { id: "qarta", name: "Qarta", role: "Product Manager", tag: "Loyalty app, live on both stores", to: "project-qarta-app", image: qarta },
+  { id: "bbva", name: "BBVA", role: "Infra & Ops Intern", tag: "Global bank", to: "exp-bbva", plate: "#072146", ink: "#ffffff" },
+  { id: "acredipucp", name: "AcrediPUCP", role: "Frontend Developer", tag: "Official PUCP platform", to: "project-acredipucp", image: acredipucp },
+  { id: "pucp", name: "PUCP", role: "Computer Engineer", tag: "Professional title, 2026", to: "ms-title", plate: "#ffffff", image: pucpLogo },
+  { id: "qarta-web", name: "Qarta Web", role: "Design & Frontend", tag: "Solo build, live site", to: "project-qarta-web", image: qartaWebLogo, fit: "contain" },
+  { id: "palo-alto", name: "Palo Alto Networks", role: "Security architectures", tag: "Vendor I design with", to: "exp-ingram-micro", plate: "#ffffff", image: paloAltoLogo },
+  { id: "jump-chile", name: "Jump Chile", role: "Top 100 with Ucarpool", tag: "Startup competition, 2024", to: "ms-ucarpool", plate: "#ffffff", image: jumpChileLogo },
+  { id: "abo", name: "Åbo Akademi", role: "Exchange student", tag: "Finland, 2022", to: "ms-exchange", plate: "#ffffff", image: aboLogo },
+  { id: "sedipro", name: "Sedipro PUCP", role: "PR Coordinator", tag: "Project management org", to: "exp-sedipro-pucp", plate: "#1d2d58", image: sediproLogo },
+];
+
+// "Skills" and "Knowledge" columns of the How I build section.
+export const capabilities = [
+  "Technical presales: demos, PoCs and workshops",
+  "Multi-vendor security architecture design",
+  "Solution architecture for AI, automation and integration",
+  "Full-stack product development, web and mobile",
+  "LLM apps and RAG assistants",
+  "Workflow automation and API integration",
+  "Product management and roadmapping",
+  "Technical storytelling for enterprise buyers",
+  "Dashboards and BI reporting",
+] as const;
+
+export const knowledgeAreas = [
+  "Cybersecurity: network, identity, email and cloud access",
+  "Artificial Intelligence and Machine Learning",
+  "Enterprise integration and observability",
+  "Software engineering and system design",
+  "Product management and startup building",
+  "Data analytics and BI",
+  "Async work with international teams",
 ] as const;
 
 export const blogPostsData = [
@@ -262,7 +340,7 @@ export const projectsData = [
         alt: "Ucarpool route map view",
       },
     ],
-    imageUrl: ucarpool,
+    imageUrl: ucarpoolLogo,
     imageFit: "cover",
   },
   {
@@ -446,12 +524,21 @@ export type Certificate = {
 // Ordered by relevance to the AI, automation, and product work I do today.
 export const certificatesData: Certificate[] = [
   {
+    title: "Professional Title · Computer Engineer",
+    issuer: "Pontificia Universidad Católica del Perú",
+    date: "Sep 2026",
+    category: "Academic",
+    description:
+      "Professional title of Ingeniero Informático (Computer Engineer), conferred by PUCP in the name of the nation. Earned through the thesis modality and approved on 26 Aug 2026; the diploma was issued on 16 Sep 2026. It closes the academic path that started with the bachelor's degree below.",
+    fileUrl: "/certificates/titulo-ingeniero-informatico.pdf",
+  },
+  {
     title: "B.S. in Computer Engineering",
     issuer: "Pontificia Universidad Católica del Perú",
     date: "Apr 2024",
     category: "Academic",
     description:
-      "Bachelor's degree in Science with a mention in Computer Engineering, granted by PUCP in the name of the nation. This is the academic foundation behind everything else in this gallery: software engineering, systems, data, and the engineering judgement I bring to technical presales.",
+      "Bachelor's degree in Science with a mention in Computer Engineering, granted by PUCP in the name of the nation. The academic foundation behind everything else in this list: software engineering, systems, data, and the engineering judgement I bring to technical presales.",
     fileUrl: "/certificates/bachiller-ingenieria-informatica.pdf",
   },
   {
@@ -564,6 +651,7 @@ export const certificatesData: Certificate[] = [
   },
 ];
 
+// "Tools" rows of the How I build section.
 export const skillGroups = [
   {
     title: "Languages",
@@ -601,6 +689,10 @@ export const skillGroups = [
     title: "AI & automation",
     description: "How I turn models and scripts into working business outcomes.",
     items: [
+      "Claude",
+      "Claude Code",
+      "ChatGPT",
+      "Codex",
       "LLM API integration",
       "MCP",
       "IBM watsonx",
@@ -618,6 +710,7 @@ export const skillGroups = [
       "BeyondTrust",
       "Proofpoint",
       "Netskope",
+      "Trellix",
       "Guardium",
       "Security architecture",
     ],
@@ -629,53 +722,117 @@ export const skillGroups = [
   },
 ] as const;
 
+// Experience, in the order it is shown. `id` is the anchor the carousel links to.
+// Wrap a figure in <b>…</b> inside `points` to highlight it.
 export const experiencesData = [
   {
-    title: "Pre-Sales Consultant - Cybersecurity",
-    location: "Ingram Micro, Peru",
-    description:
-      "Technical presales for the cybersecurity portfolio, working across Palo Alto Networks, BeyondTrust, Proofpoint, and Netskope. I run demos and proofs of concept, and design and propose security architectures that push each vendor's capabilities against the client's real threat surface. I also meet with partners to build pipeline and turn technical conversations into concrete client opportunities.",
-    icon: React.createElement(CgWorkAlt),
-    date: "Jul 2026 - Present",
+    id: "exp-ingram-micro",
+    org: "Ingram Micro",
+    location: "Peru",
+    about: "World's largest distributor of IT products and services.",
+    roles: [
+      { title: "Pre-Sales Technical Consultant, Cybersecurity", date: "Jul 2026 to Present" },
+      { title: "Pre-Sales Technical Consultant, IBM Specialist", date: "Aug 2025 to Jun 2026" },
+    ],
+    points: [
+      "Design multi-vendor security architectures with <b>Palo Alto Networks, BeyondTrust, Proofpoint and Netskope</b>, matched to each client's risk and compliance requirements.",
+      "Deliver demos and proofs of concept in real-world scenarios, and run technical sessions with partners to generate and qualify opportunities.",
+      "As IBM specialist, technical advisor to <b>20+ partners and enterprise clients</b>, including Peru's largest banks and government agencies, across AI, automation, security, integration and observability.",
+      "Delivered <b>50+ demos, 5 POCs</b> and workshops built on real customer use cases, owning solution design and architecture guidance through the presales cycle.",
+    ],
+    tags: ["Cybersecurity", "Presales", "Solution architecture", "AI", "Automation"],
   },
   {
-    title: "Pre-Sales Technical Consultant - IBM Specialist",
-    location: "Ingram Micro, Peru",
-    description:
-      "Technical advisor to 20+ partners and enterprise clients, including Peru's largest banks and government agencies, across AI, automation, security, integration, and observability. Delivered 50+ demos, 5 POCs, and workshops built on real customer use cases, owning solution design and architecture guidance through the presales cycle.",
-    icon: React.createElement(CgWorkAlt),
-    date: "Aug 2025 - Jun 2026",
+    id: "exp-ibm",
+    org: "IBM",
+    location: "Global teams",
+    about: "Multinational provider of hybrid cloud, AI, consulting and infrastructure solutions.",
+    roles: [{ title: "Professional Intern, Data & AI", date: "Nov 2023 to Jul 2025" }],
+    points: [
+      "Built demos, proofs of concept and technical workshops for AI, big data, cloud and security solutions. <b>Around 70%</b> of the ones presented to clients converted to a sale.",
+      "Worked remotely with <b>6 international teams across 5+ countries</b> on 10 projects, in English and mostly async.",
+      "Strengthened the bridge between technical potential and commercial adoption for engineering and sales teams.",
+    ],
+    tags: ["Data & AI", "Demos", "Cloud", "Remote"],
   },
   {
-    title: "Professional Intern - Data & AI Technician",
-    location: "IBM, Global Teams",
-    description:
-      "Supported technical initiatives across Big Data, AI, cybersecurity, and cloud solutions. Built demos, workshops, and proof-of-concept assets for engineering and sales teams, strengthening the bridge between technical potential and commercial adoption.",
-    icon: React.createElement(CgWorkAlt),
-    date: "Nov 2023 - Jul 2025",
+    id: "exp-bbva",
+    org: "BBVA",
+    location: "Peru",
+    about: "One of the largest retail, wholesale and investment banks in the region.",
+    roles: [{ title: "Infrastructure & Operations Intern", date: "Jul 2022 to Jul 2023" }],
+    points: [
+      "Automated internal processes and cut implementation time by <b>80%</b>.",
+      "Built reporting dashboards and integrated internal databases to speed up monthly reporting.",
+      "Resolved cloud infrastructure tickets for internal users across the bank, with an SLA <b>above 90%</b>.",
+    ],
+    tags: ["Automation", "Cloud ops", "Dashboards", "Banking"],
   },
   {
-    title: "Public Relations Coordinator - Sedipro PUCP",
+    id: "exp-sedipro-pucp",
+    org: "Sedipro PUCP",
     location: "Project management student organization",
-    description:
-      "Built alliances with external organizations, coordinated a 10-person public relations team, and helped execute events with strong attendance. One of the biggest milestones was helping manage CONEGP 2021, a national virtual event with more than 700 registered participants during the pandemic.",
-    icon: React.createElement(CgWorkAlt),
-    date: "University leadership stage",
+    about: "Student organization of the Faculty of Science and Engineering focused on project management.",
+    roles: [{ title: "Public Relations Coordinator", date: "Mar to Dec 2021" }],
+    points: [
+      "Built alliances with external organizations and coordinated a <b>10-person</b> public relations team.",
+      "Helped manage CONEGP 2021, a national virtual event with <b>700+ registered participants</b> during the pandemic.",
+      "Co-managed events with 80+ in-person attendees.",
+    ],
+    tags: ["Leadership", "Partnerships", "Events"],
+  },
+] as const;
+
+// Awards-style list. `id` is optional and lets carousel cards link to a row.
+export const milestonesData = [
+  {
+    id: "ms-title",
+    year: "2026",
+    title: "Professional title: Computer Engineer, PUCP.",
+    detail:
+      "Earned through the thesis modality with a virtual assistant built on foundational models. Approved on 26 Aug 2026.",
   },
   {
-    title: "Infrastructure & Operations Intern",
-    location: "BBVA, Peru",
-    description:
-      "Worked on cloud and operations support, solved internal infrastructure requests, built reporting dashboards, and automated workflows that significantly reduced manual implementation time.",
-    icon: React.createElement(CgWorkAlt),
-    date: "Jul 2022 - Jul 2023",
+    id: "ms-ingram",
+    year: "2025–26",
+    title: "50+ demos and 5 POCs",
+    detail: "for 20+ partners, banks and government agencies at Ingram Micro.",
   },
   {
-    title: "B.S. in Computer Engineering",
-    location: "Pontifical Catholic University of Peru (PUCP)",
-    description:
-      "Built a foundation in software engineering, systems, and data while working on practical web, automation, and product-oriented academic projects.",
-    icon: React.createElement(LuGraduationCap),
-    date: "Graduated 2024",
+    id: "ms-ucarpool",
+    year: "2024",
+    title: "Top 100 at Jump Chile 2024 with Ucarpool,",
+    detail:
+      "plus recognition at PCI 2024 and CAP 2024, 11,000 USD raised and a sponsored innovation trip to Chile.",
+  },
+  {
+    id: "ms-ibm",
+    year: "2023–25",
+    title: "~70% demo-to-sale conversion at IBM,",
+    detail: "working with 6 international teams across 5+ countries.",
+  },
+  {
+    id: "ms-ai",
+    year: "2024",
+    title: "Concentration in Artificial Intelligence, PUCP.",
+    detail: "Machine Learning, Deep Learning, Advanced Data Mining and Intelligent Systems.",
+  },
+  {
+    id: "ms-bachelor",
+    year: "2024",
+    title: "B.S. in Computer Engineering, PUCP.",
+    detail: "Peru's number one university.",
+  },
+  {
+    id: "ms-exchange",
+    year: "2022",
+    title: "Exchange program at Åbo Akademi University, Finland,",
+    detail: "studying Computer Engineering.",
+  },
+  {
+    id: "ms-conegp",
+    year: "2021",
+    title: "Helped run CONEGP 2021,",
+    detail: "a national virtual event with 700+ registered participants.",
   },
 ] as const;
