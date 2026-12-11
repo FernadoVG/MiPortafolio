@@ -4,7 +4,13 @@ import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiArrowUpRight, FiExternalLink, FiX } from "react-icons/fi";
-import { FaAppStoreIos, FaGooglePlay } from "react-icons/fa";
+import {
+  FaAppStoreIos,
+  FaGooglePlay,
+  FaInstagram,
+  FaLinkedin,
+  FaTiktok,
+} from "react-icons/fa";
 import { projectsData } from "@/lib/data";
 
 type ProjectRecord = (typeof projectsData)[number];
@@ -13,6 +19,9 @@ const LIVE_LINK_ICON = {
   web: FiExternalLink,
   appStore: FaAppStoreIos,
   googlePlay: FaGooglePlay,
+  instagram: FaInstagram,
+  tiktok: FaTiktok,
+  linkedin: FaLinkedin,
 } as const;
 
 type ProjectModalProps = {

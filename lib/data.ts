@@ -22,6 +22,12 @@ import jumpChileLogo from "@/public/logos/jump-chile.png";
 import pucpLogo from "@/public/logos/pucp.png";
 import aboLogo from "@/public/logos/abo-akademi.png";
 import ucarpoolLogo from "@/public/logos/ucarpool.png";
+import techomentoLogo from "@/public/logos/techomento.png";
+import techomentoWordmark from "@/public/techomento-wordmark.png";
+import techomentoIcon from "@/public/techomento-icon.png";
+import techomentoInstagram from "@/public/techomento-instagram.png";
+import techomentoTiktok from "@/public/techomento-tiktok.png";
+import techomentoLinkedin from "@/public/techomento-linkedin.png";
 
 // Order matches the order the sections appear on the page.
 export const links = [
@@ -203,6 +209,7 @@ export const brandsData: Brand[] = [
   { id: "ucarpool", name: "Ucarpool", role: "Co-founder & CTO", tag: "1,400 users in 3 weeks", to: "project-ucarpool", plate: "#6148c8", image: ucarpoolLogo },
   { id: "ibm", name: "IBM", role: "Data & AI Intern", tag: "Global teams, 5+ countries", to: "exp-ibm", plate: "#ffffff", image: ibmLogo },
   { id: "qarta", name: "Qarta", role: "Product Manager", tag: "Loyalty app, live on both stores", to: "project-qarta-app", image: qarta },
+  { id: "techomento", name: "Techomento", role: "Founder & host", tag: "Tech explained on video", to: "project-techomento", plate: "#000000", image: techomentoLogo },
   { id: "bbva", name: "BBVA", role: "Infra & Ops Intern", tag: "Global bank", to: "exp-bbva", plate: "#072146", ink: "#ffffff" },
   { id: "acredipucp", name: "AcrediPUCP", role: "Frontend Developer", tag: "Official PUCP platform", to: "project-acredipucp", image: acredipucp },
   { id: "pucp", name: "PUCP", role: "Computer Engineer", tag: "Professional title, 2026", to: "ms-title", plate: "#ffffff", image: pucpLogo },
@@ -341,6 +348,74 @@ export const projectsData = [
       },
     ],
     imageUrl: ucarpoolLogo,
+    imageFit: "cover",
+  },
+  {
+    title: "Techomento",
+    eyebrow: "Tech media brand",
+    description:
+      "A short-form video channel I founded and host, explaining the AI tools, launches and tech news that actually matter, in Spanish, on Instagram, TikTok and LinkedIn.",
+    impact:
+      "Most AI channels list the five best tools. Techomento explains them from the side that sells and implements them in real companies: what a tool costs, who ends up buying it, and why an implementation falls apart.",
+    spotlight:
+      "Technology explained with the judgment of someone who has fought for it inside a company.",
+    role: "Founder and host",
+    stack: ["Short-form video", "Scriptwriting", "Video editing", "AI", "Cybersecurity", "Startups"],
+    overview:
+      "There are a thousand channels telling you 'the 5 best AI tools'. Almost none of them are made by someone who sells and implements those tools in real companies. I worked in presales at IBM and Ingram Micro, so I don't only know what a tool does: I know what it costs, who ends up buying it, and why the implementation sometimes collapses. That is Techomento: technology explained with the judgment of someone who has fought for it inside a company.",
+    contributions: [
+      "Created the brand from zero: the name, a play on 'tech' and the Spanish 'te comento' (let me tell you), the visual identity, and the tagline 'Te comento la tecnología que sí importa'.",
+      "Pick the stories, research them, and write every script around four pillars: AI, tools, startups and news.",
+      "Turn launches and incidents, such as new AI models, the SAP source-code theft, or AI agents shopping on Black Friday, into one-minute explanations with a business angle.",
+      "Host every video on camera and edit it into vertical reels with hooks, subtitles and motion graphics.",
+      "Publish across Instagram, TikTok and LinkedIn, adapting the same story to each platform's audience.",
+    ],
+    outcomes: [
+      "33+ videos published with a consistent visual identity across three platforms.",
+      "Pinned TikTok videos reached between 1,200 and 1,700+ views each.",
+      "Videos also published on my LinkedIn, followed by 1,100+ people from the enterprise tech world.",
+      "Turns what I learn in presales every week into public, useful explanations, and keeps me current on the AI and cybersecurity landscape.",
+    ],
+    liveLinks: [
+      {
+        label: "Instagram",
+        url: "https://www.instagram.com/techomento/",
+        kind: "instagram",
+      },
+      {
+        label: "TikTok",
+        url: "https://www.tiktok.com/@techomento",
+        kind: "tiktok",
+      },
+      {
+        label: "LinkedIn",
+        url: "https://www.linkedin.com/in/fernando-abel-vergara-guzman/",
+        kind: "linkedin",
+      },
+    ],
+    gallery: [
+      {
+        imageUrl: techomentoWordmark,
+        alt: "Techomento wordmark in lime green on black",
+      },
+      {
+        imageUrl: techomentoIcon,
+        alt: "Techomento icon: a microphone inside a speech bubble",
+      },
+      {
+        imageUrl: techomentoInstagram,
+        alt: "Techomento Instagram profile with the latest reels",
+      },
+      {
+        imageUrl: techomentoTiktok,
+        alt: "Techomento TikTok profile with pinned videos",
+      },
+      {
+        imageUrl: techomentoLinkedin,
+        alt: "Techomento videos published on Fernando's LinkedIn",
+      },
+    ],
+    imageUrl: techomentoLogo,
     imageFit: "cover",
   },
   {
