@@ -6,7 +6,7 @@ Availability: UTC-5 | Open to 100% remote roles | Daily working English
 
 PROFILE
 Computer Engineer (professional title, PUCP, 2026) who builds and ships products, with 3+ years of enterprise experience in AI, automation and cybersecurity.
-Co-founded Ucarpool and led its engineering as CTO, growing it to 1,400 users in three weeks.
+Co-founded Ucarpool and led its engineering as CTO, growing it to 1,400 users in three weeks and 1,750 downloads today.
 On the enterprise side, designs solution architectures and runs the demos and POCs that close technical evaluations for banks, government agencies and more than 20 partners.
 Works daily in TypeScript, React, Next.js, Node.js and Python, and has automated internal processes and connected systems through APIs in every role held.
 Used to working async with teams across five countries.
@@ -29,7 +29,7 @@ Context: First carpooling app in Peru built for closed communities. Live on iOS 
 Links: App Store, Google Play
 Highlights:
 - Led technical architecture, roadmap and delivery as CTO and acting PM for a team of 6, with React Native, Node.js and the Google Maps and Places APIs on a shared monorepo.
-- Launched the university pilot to 1,400 registered users in 3 weeks (1,200 passengers, 200 drivers), with an NPS of 46.
+- Launched the university pilot to 1,400 registered users in 3 weeks (1,200 passengers, 200 drivers), with an NPS of 46. 1,750 users have downloaded the app to date.
 - Raised 11,000 USD in funding, won a sponsored innovation trip to Chile and ranked Top 100 in Jump Chile 2024.
 
 AcrediPUCP
@@ -56,7 +56,7 @@ Position: Pre-Sales Technical Consultant, IBM Specialist
 Dates: August 2025 - June 2026
 Highlights:
 - Technical advisor to 20+ partners and enterprise clients, including Peru's largest banks and government agencies, across AI, automation, security, integration and observability.
-- Delivered 50+ demos, 5 POCs and workshops based on real customer use cases, and owned solution design, technical evaluation and architecture guidance through the presales cycle.
+- Delivered 100+ demos and POCs and workshops based on real customer use cases, and owned solution design, technical evaluation and architecture guidance through the presales cycle.
 
 IBM
 Position: Professional Intern, Data & AI

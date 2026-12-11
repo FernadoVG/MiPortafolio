@@ -13,19 +13,24 @@ type ProjectProps = (typeof projectsData)[number] & {
 export const projectAnchor = (title: string) =>
   `project-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
-export default function Project({
-  title,
-  eyebrow,
-  description,
-  impact,
-  role,
-  stack,
-  imageUrl,
-  imageFit,
-  liveLinks,
-  index,
-  onOpen,
-}: ProjectProps) {
+export default function Project(props: ProjectProps) {
+  const {
+    title,
+    eyebrow,
+    description,
+    impact,
+    role,
+    stack,
+    imageUrl,
+    imageFit,
+    liveLinks,
+    index,
+    onOpen,
+  } = props;
+  // Optional per project: the background behind a `contain` image, so a logo
+  // on its own brand color blends into the card instead of floating on --plate.
+  const imagePlate = "imagePlate" in props ? props.imagePlate : undefined;
+
   return (
     <motion.article
       id={projectAnchor(title)}
@@ -72,7 +77,10 @@ export default function Project({
           </span>
         </div>
 
-        <div className="plate relative min-h-[18rem] overflow-hidden rounded-[18px] lg:min-h-[26rem]">
+        <div
+          className="plate relative min-h-[18rem] overflow-hidden rounded-[18px] lg:min-h-[26rem]"
+          style={imagePlate ? { background: imagePlate } : undefined}
+        >
           <Image
             src={imageUrl}
             alt={`${title} project preview`}
@@ -81,7 +89,11 @@ export default function Project({
             // the whole screen, for a slot that is only about half of it.
             sizes="(min-width: 1024px) 55vw, 100vw"
             className={`${
-              imageFit === "contain" ? "object-contain p-10" : "object-cover"
+              imageFit !== "contain"
+                ? "object-cover"
+                : imagePlate
+                  ? "object-contain p-4"
+                  : "object-contain p-10"
             } transition duration-700 group-hover:scale-[1.03]`}
           />
         </div>

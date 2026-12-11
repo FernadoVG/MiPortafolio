@@ -24,6 +24,7 @@ import aboLogo from "@/public/logos/abo-akademi.png";
 import ucarpoolLogo from "@/public/logos/ucarpool.png";
 import techomentoLogo from "@/public/logos/techomento.png";
 import techomentoWordmark from "@/public/techomento-wordmark.png";
+import techomentoCard from "@/public/techomento-card.png";
 import techomentoIcon from "@/public/techomento-icon.png";
 import techomentoInstagram from "@/public/techomento-instagram.png";
 import techomentoTiktok from "@/public/techomento-tiktok.png";
@@ -108,7 +109,7 @@ export const siteSections = {
     kicker: "How I build",
     heading: "The knowledge, skills and tools I use to bring *ideas to life*",
     intro:
-      "Grouped around how I actually use them: building interfaces and products, shaping systems, and supporting enterprise solution work.",
+      "AI sits at the center of how I work: building LLM apps and assistants, bringing AI into real business workflows, and designing the security architecture around it, on top of solid web and mobile product delivery.",
   },
   projects: {
     kicker: "Selected work",
@@ -151,9 +152,9 @@ export const siteSections = {
 } as const;
 
 export const introStats = [
-  { value: "50+", label: "demos and POCs delivered for 20+ partners, banks and government agencies" },
-  { value: "1,400", label: "users on Ucarpool in three weeks, at an NPS of 46" },
-  { value: "4", label: "products shipped to production: two on the app stores, one institutional platform and one landing page" },
+  { value: "100+", label: "demos and POCs delivered for 20+ partners, banks and government agencies" },
+  { value: "1,750", label: "users have downloaded Ucarpool, 1,400 of them in the pilot's first three weeks" },
+  { value: "5", label: "products shipped to production: two on the app stores, one institutional platform, one landing page and a tech media channel" },
 ] as const;
 
 // Not rendered on the page anymore; kept so the chatbot can still answer from it.
@@ -180,7 +181,7 @@ export const profilePillars = [
     items: [
       "Led public relations initiatives and strategic alliances for Sedipro PUCP while coordinating a 10-person team",
       "Co-managed events with 80+ in-person attendees and helped run CONEGP 2021, a national virtual event with 700+ registered participants",
-      "Co-founded Ucarpool, which went live as a campus pilot and reached 1,400 registered users in three weeks with an NPS of 46, after recognition in PCI 2024, CAP 2024, and Jump Chile",
+      "Co-founded Ucarpool, which went live as a campus pilot and reached 1,400 registered users in three weeks with an NPS of 46 (1,750 downloads today), after recognition in PCI 2024, CAP 2024, and Jump Chile",
     ],
   },
 ] as const;
@@ -206,7 +207,7 @@ export type Brand = {
 
 export const brandsData: Brand[] = [
   { id: "ingram", name: "Ingram Micro", role: "Pre-Sales Consultant", tag: "World's largest IT distributor", to: "exp-ingram-micro", plate: "#1570ef", image: ingramLogo },
-  { id: "ucarpool", name: "Ucarpool", role: "Co-founder & CTO", tag: "1,400 users in 3 weeks", to: "project-ucarpool", plate: "#6148c8", image: ucarpoolLogo },
+  { id: "ucarpool", name: "Ucarpool", role: "Co-founder & CTO", tag: "1,750 users", to: "project-ucarpool", plate: "#5b44c7", image: ucarpoolLogo },
   { id: "ibm", name: "IBM", role: "Data & AI Intern", tag: "Global teams, 5+ countries", to: "exp-ibm", plate: "#ffffff", image: ibmLogo },
   { id: "qarta", name: "Qarta", role: "Product Manager", tag: "Loyalty app, live on both stores", to: "project-qarta-app", image: qarta },
   { id: "techomento", name: "Techomento", role: "Founder & host", tag: "Tech explained on video", to: "project-techomento", plate: "#000000", image: techomentoLogo },
@@ -222,11 +223,12 @@ export const brandsData: Brand[] = [
 
 // "Skills" and "Knowledge" columns of the How I build section.
 export const capabilities = [
-  "Technical presales: demos, PoCs and workshops",
+  "Building LLM apps, AI agents and RAG assistants",
+  "AI solution architecture: automation, integration and MCP",
+  "AI adoption: turning models into real business workflows",
   "Multi-vendor security architecture design",
-  "Solution architecture for AI, automation and integration",
+  "Technical presales: demos, PoCs and workshops",
   "Full-stack product development, web and mobile",
-  "LLM apps and RAG assistants",
   "Workflow automation and API integration",
   "Product management and roadmapping",
   "Technical storytelling for enterprise buyers",
@@ -234,8 +236,9 @@ export const capabilities = [
 ] as const;
 
 export const knowledgeAreas = [
+  "Artificial Intelligence: foundation models, LLMs, agents and RAG",
+  "Machine Learning and the AI tooling ecosystem",
   "Cybersecurity: network, identity, email and cloud access",
-  "Artificial Intelligence and Machine Learning",
   "Enterprise integration and observability",
   "Software engineering and system design",
   "Product management and startup building",
@@ -297,9 +300,9 @@ export const projectsData = [
     description:
       "The first carpooling app in Peru built for closed communities. I co-founded it and led engineering as CTO, acting as PM for a team of 6. Live on iOS and Android.",
     impact:
-      "The pilot launched at the university and reached 1,400 registered users in three weeks, 200 drivers and 1,200 passengers, with an NPS of 46. It raised 11,000 USD in funding, won a sponsored innovation trip to Chile, and ranked Top 100 in Jump Chile 2024.",
+      "The pilot launched at the university and reached 1,400 registered users in three weeks, 200 drivers and 1,200 passengers, with an NPS of 46. Today 1,750 users have downloaded the app. It raised 11,000 USD in funding, won a sponsored innovation trip to Chile, and ranked Top 100 in Jump Chile 2024.",
     spotlight:
-      "A campus mobility problem taken all the way to two app stores and a live pilot with 1,400 users.",
+      "A campus mobility problem taken all the way to two app stores and a live pilot, now with 1,750 users.",
     role: "Co-founder and CTO",
     stack: ["React Native", "Node.js", "Google Maps APIs", "Monorepo"],
     overview:
@@ -312,6 +315,7 @@ export const projectsData = [
     ],
     outcomes: [
       "1,400 registered users in the first three weeks of the pilot: 200 drivers and 1,200 passengers.",
+      "1,750 users have downloaded the app to date.",
       "NPS of 46 from pilot users, indicating real satisfaction rather than one-time curiosity.",
       "Raised 11,000 USD in funding and won a sponsored innovation trip to Chile.",
       "Ranked Top 100 in Jump Chile 2024, and recognized in PCI 2024 and CAP 2024 at PUCP.",
@@ -415,8 +419,11 @@ export const projectsData = [
         alt: "Techomento videos published on Fernando's LinkedIn",
       },
     ],
-    imageUrl: techomentoLogo,
-    imageFit: "cover",
+    // Shown whole on a black plate so the wordmark stays large at any card
+    // ratio instead of being cropped by `cover`.
+    imageUrl: techomentoCard,
+    imageFit: "contain",
+    imagePlate: "#000000",
   },
   {
     title: "Qarta App",
@@ -729,6 +736,36 @@ export const certificatesData: Certificate[] = [
 // "Tools" rows of the How I build section.
 export const skillGroups = [
   {
+    title: "AI & automation",
+    description: "How I turn models and scripts into working business outcomes.",
+    items: [
+      "Claude",
+      "Claude Code",
+      "ChatGPT",
+      "Codex",
+      "LLM API integration",
+      "MCP",
+      "IBM watsonx",
+      "Workflow automation",
+      "Process optimization",
+      "Scripting",
+    ],
+  },
+  {
+    title: "Cybersecurity",
+    description:
+      "Vendor platforms I demo, run PoCs on, and design architectures around.",
+    items: [
+      "Palo Alto Networks",
+      "BeyondTrust",
+      "Proofpoint",
+      "Netskope",
+      "Trellix",
+      "Guardium",
+      "Security architecture",
+    ],
+  },
+  {
     title: "Languages",
     description: "Core tools I use to move from idea to implementation.",
     items: ["TypeScript", "JavaScript", "Python", "C++"],
@@ -761,36 +798,6 @@ export const skillGroups = [
     ],
   },
   {
-    title: "AI & automation",
-    description: "How I turn models and scripts into working business outcomes.",
-    items: [
-      "Claude",
-      "Claude Code",
-      "ChatGPT",
-      "Codex",
-      "LLM API integration",
-      "MCP",
-      "IBM watsonx",
-      "Workflow automation",
-      "Process optimization",
-      "Scripting",
-    ],
-  },
-  {
-    title: "Cybersecurity",
-    description:
-      "Vendor platforms I demo, run PoCs on, and design architectures around.",
-    items: [
-      "Palo Alto Networks",
-      "BeyondTrust",
-      "Proofpoint",
-      "Netskope",
-      "Trellix",
-      "Guardium",
-      "Security architecture",
-    ],
-  },
-  {
     title: "Enterprise platforms",
     description: "Platforms I use in consulting, demos, and solution design.",
     items: ["IBM Instana", "API Connect", "webMethods", "Power BI", "Git/GitHub", "Vite"],
@@ -813,7 +820,7 @@ export const experiencesData = [
       "Design multi-vendor security architectures with <b>Palo Alto Networks, BeyondTrust, Proofpoint and Netskope</b>, matched to each client's risk and compliance requirements.",
       "Deliver demos and proofs of concept in real-world scenarios, and run technical sessions with partners to generate and qualify opportunities.",
       "As IBM specialist, technical advisor to <b>20+ partners and enterprise clients</b>, including Peru's largest banks and government agencies, across AI, automation, security, integration and observability.",
-      "Delivered <b>50+ demos, 5 POCs</b> and workshops built on real customer use cases, owning solution design and architecture guidance through the presales cycle.",
+      "Delivered <b>100+ demos and POCs</b>, plus workshops built on real customer use cases, owning solution design and architecture guidance through the presales cycle.",
     ],
     tags: ["Cybersecurity", "Presales", "Solution architecture", "AI", "Automation"],
   },
@@ -870,7 +877,7 @@ export const milestonesData = [
   {
     id: "ms-ingram",
     year: "2025–26",
-    title: "50+ demos and 5 POCs",
+    title: "100+ demos and POCs",
     detail: "for 20+ partners, banks and government agencies at Ingram Micro.",
   },
   {
